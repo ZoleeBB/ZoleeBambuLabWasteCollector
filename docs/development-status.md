@@ -1,5 +1,14 @@
-# Folyamatban
+# Fejlesztési státusz – P0
+2026-12-31
 
-2026-12-31: a projekt létrehozva; a felhasználó meglévő kosarának 3MF geometriájából a csatlakozás méretei kiértékelve. A P0 modell mechanikai alapjai tervezés alatt.
+- [x] Meglévő kosár méretkiértékelése, eredeti csúszda újranyomtatása nélkül.
+- [x] Parametrikus mechanikai CAD, két részes héj, láncos futószalag, hajtás, elülső lehúzó, oldalvezetés, szervizburkolatok.
+- [x] 30 STL export és hálóellenőrzés; szabványos, egylemezes P0 próba-3MF.
+- [x] Alkatrészlista és próba/összeszerelési útmutató.
+- [ ] Fizikai próba: csúszda illesztőnyelv és rámpa, csap/dugó/3 lánctag, csapágy, motortartó.
+- [ ] Próbák alapján CAD revízió; csak utána a teljes méretű nyomtatás és összeszerelés.
+- [ ] Motor- és optikai mérés, tápvédelem, rögzítés, fedélbiztonsági megoldás.
+- [ ] Firmware (MQTT + HTTP, Loxone-közvetlen kapcsolat nélkül), teszt és végleges BOM.
+- [ ] Üres és terhelt, felügyelt hosszú futásteszt, elakadási tesztek.
 
-A megrendelést és teljes méretű nyomtatást a próbaalkatrészek ellenőrzéséig ne kezdd el. Az illesztőnyelv és a lánc nyomtatási tűrései a konkrét P1S, PETG és fúvóka alapján módosulhatnak. A motoradatlap nem ad garantált tartós nyomatékot/áramot; a hajtás tényleges terhelhetőségét mérni kell.
+A P0 digitális prototípus. Nem minősített, a valós működés és a 8–10 órás megbízhatóság még nem igazolt. Az első lépés a próbatálca, nem a teljes nyomtatás. A következő fejlesztési pontot ez a dokumentum rögzíti.
