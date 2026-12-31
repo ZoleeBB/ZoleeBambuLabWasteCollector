@@ -1,0 +1,12 @@
+xiao_pin,gpio,signal,direction,initial_state
+D0,1,IR_RX_ADC,input,analog
+D1,2,IR_TX,output,LOW
+D2,3,NC,unused,high-impedance
+D3,4,ENC_A,input,external_pullup
+D4,5,ENC_B,input,external_pullup
+D5,6,VM_PRESENT_N,input,external_pullup
+D6,43,RGB_R,output,LOW
+D7,44,RGB_G,output,LOW
+D8,7,MOTOR_IN1,output,LOW
+D9,8,MOTOR_IN2,output,LOW
+D10,9,RGB_B,output,LOW

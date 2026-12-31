@@ -10,7 +10,8 @@
 - [x] Alkatrészlista és próba/összeszerelési útmutató.
 - [ ] Fizikai próba: csúszda illesztőnyelv és rámpa, csap/dugó/3 lánctag, csapágy, motortartó.
 - [ ] Próbák alapján CAD revízió; csak utána a teljes méretű nyomtatás és összeszerelés.
-- [ ] Motor- és optikai mérés, tápvédelem, rögzítés, fedélbiztonsági megoldás.
+- [x] E0.1 elektronikai BOM-ellenőrzés, bekötéslista, három rajz és ESP32 lábkiosztás.
+- [ ] Motor- és optikai mérés, áramkorlát, tápvédelem, rögzítés, fedélbiztonsági megoldás fizikai illesztése (a P0.2 3MF-ben a kapcsolótartók még nincsenek).
 - [ ] Firmware (MQTT + HTTP, Loxone-közvetlen kapcsolat nélkül), teszt és végleges BOM.
 - [ ] Üres és terhelt, felügyelt hosszú futásteszt, elakadási tesztek.
 

@@ -18,6 +18,7 @@ A Bambu Lab P1S színes nyomtatásakor keletkező filamenthulladékot automatiku
 | Mechanika és összeállítás, próbaterv | [mechanical-design.md](docs/mechanical-design.md) |
 | Alkatrészlista, magyar források | [BOM.md](docs/BOM.md) |
 | Digitális mesh audit | [mesh-audit.json](docs/mesh-audit.json) |
+| Elektronikai terv, kapcsolási rajzok, bekötéslista | [electronics.md](docs/electronics.md) |
 | Firmware követelmények | [firmware-spec.md](docs/firmware-spec.md) |
 | Folytatási pont | [development-status.md](docs/development-status.md) |
 
