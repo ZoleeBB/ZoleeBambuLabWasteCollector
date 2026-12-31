@@ -147,17 +147,17 @@
     "part": "inlet",
     "faces": 2246,
     "extent_mm": [
-      96.5,
+      95.0,
       80.344,
       64.346
     ],
     "min_z_mm": -0.0,
-    "volume_cm3": 43.684,
+    "volume_cm3": 43.356,
     "components": 1,
     "nonmanifold_edges": 0,
     "inconsistent_edges": 0,
     "degenerate_faces": 0,
-    "min_face_area_mm2": 1.5546533745691704e-05,
+    "min_face_area_mm2": 1.6716197933419608e-05,
     "pass_mesh": true,
     "qty": 1
   },
@@ -361,19 +361,19 @@
   },
   {
     "part": "rear_guard",
-    "faces": 400,
+    "faces": 408,
     "extent_mm": [
-      25.52,
-      128.533,
-      10.467
+      23.52,
+      127.778,
+      10.357
     ],
-    "min_z_mm": 0.0333,
-    "volume_cm3": 6.973,
+    "min_z_mm": 0.1426,
+    "volume_cm3": 6.349,
     "components": 1,
     "nonmanifold_edges": 0,
     "inconsistent_edges": 0,
     "degenerate_faces": 0,
-    "min_face_area_mm2": 0.0006104993143913321,
+    "min_face_area_mm2": 4.287487182795427e-06,
     "pass_mesh": true,
     "qty": 1
   },
@@ -399,12 +399,12 @@
     "part": "cover_idler",
     "faces": 796,
     "extent_mm": [
-      49.5,
+      47.5,
       38.0,
       3.0
     ],
     "min_z_mm": 0.0,
-    "volume_cm3": 5.534,
+    "volume_cm3": 5.306,
     "components": 1,
     "nonmanifold_edges": 0,
     "inconsistent_edges": 0,
@@ -489,12 +489,12 @@
     "part": "lid_rear",
     "faces": 596,
     "extent_mm": [
-      151.8,
+      149.8,
       188.55,
       3.0
     ],
     "min_z_mm": 0.0,
-    "volume_cm3": 84.363,
+    "volume_cm3": 83.613,
     "components": 1,
     "nonmanifold_edges": 0,
     "inconsistent_edges": 0,

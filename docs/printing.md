@@ -1,6 +1,6 @@
-# Bambu Studio projektek – P0.1
+# Bambu Studio projektek – P0.2
 
-P1S, 0,4 mm fúvóka, Textured PEI Plate, egyetlen Generic PETG filament. A fájlok natív Bambu 3MF-projektstruktúrával, tálcákkal és szerkeszthető folyamat-/tárgyszintű paraméterekkel készültek. Nincs bennük kész g-code, nem indítanak nyomtatást. A korábbi P0 változat helyett a P0.1 geometriát tartalmazzák.
+P1S, 0,4 mm fúvóka, Textured PEI Plate, egyetlen Generic PETG filament. A fájlok natív Bambu 3MF-projektstruktúrával, tálcákkal és szerkeszthető folyamat-/tárgyszintű paraméterekkel készültek. Nincs bennük kész g-code, nem indítanak nyomtatást. A korábbi P0 és P0.1 változatok helyett a P0.2 geometriát tartalmazzák.
 
 | Projekt | Tálca | Tartalom |
 |---|---:|---|

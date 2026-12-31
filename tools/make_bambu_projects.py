@@ -42,7 +42,7 @@ def mat_for(name):
     if name.startswith('skirt_left'):return rz(90)@rx(90) # y-min mounting face on plate
     if name.startswith('skirt_right'):return rz(90)@rx(-90) # y-max mounting face on plate
     if name=='motor_mount':return rx(-90) # motor mounting face on plate: shaft hole vertical
-    if name=='rear_guard':return ry(math.degrees(math.atan2(41.8-32.45,407-381.5)))
+    if name=='rear_guard':return ry(math.degrees(math.atan2(41.8-32.45,355-331.5)))
     return np.eye(3)
 LABELS={
  'link':'Lánctag – kopófelület lefelé','pin_cap':'Csapzáró dugó','sprocket':'Lánckerék',

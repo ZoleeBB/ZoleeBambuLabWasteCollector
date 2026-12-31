@@ -4,7 +4,9 @@
 part = "assembly";
 $fn=48;
 eps=0.02;
-L=430; W=220; H=150; BODY=360; SPLIT=205;
+// Direct user measurement: 360 mm from printer front to chute sidewall ends.
+CHUTE_X=360; CHUTE_GAP=2; SOCKET_X=CHUTE_X+48;
+L=429; W=220; H=150; BODY=CHUTE_X-CHUTE_GAP; SPLIT=205;
 base=2.4; wall=3;
 P=10; N=6; R=P/(2*sin(180/N));
 A=52; B=332; Z=17.5; LINKS=62;
@@ -188,11 +190,11 @@ module motor_mount_print(){ translate([-8,-194.5,-base]) motor_mount(); }
 
 // --- Side LEDs. Inlet surface z≈31.8..43, peg derived from measured envelope,
 // deliberately undersized. The complete compact receiver is the fit coupon.
-// Chute reference: original receiving socket centered x=409.5,y=32.5.
- // Side walls start at x=361.5; wide housing ends at x=360.
-RX0=B; RX1=428.5; IX=350;
+// Chute reference: original receiving socket centered x=SOCKET_X,y=32.5.
+// Side walls start at x=CHUTE_X; wide housing ends CHUTE_GAP ahead.
+RX0=B; RX1=CHUTE_X+67; IX=350;
 function rf(x)=lerp(32.4,60,clamp((x-RX0)/(RX1-RX0),0,1));
-INLET_X=[RX0, RX0+4, 350, 360.5, 414, 420, 425, RX1-eps];
+INLET_X=[RX0, RX0+4, 350, CHUTE_X-1, CHUTE_X+52.5, CHUTE_X+58.5, CHUTE_X+63.5, RX1-eps];
 function interp_xy(x,xx,yy,i=0)=i>=len(xx)-2?lerp(yy[i],yy[i+1],clamp((x-xx[i])/(xx[i+1]-xx[i]),0,1)):
     x<=xx[i+1]?lerp(yy[i],yy[i+1],clamp((x-xx[i])/(xx[i+1]-xx[i]),0,1)):interp_xy(x,xx,yy,i+1);
 function ly(x)=interp_xy(x,INLET_X,[14,14,10,3.8,3.8,5.5,10,17]);
@@ -223,9 +225,9 @@ module inlet(){
       // Continue above the socket into the higher ramp, clipped below its smooth top.
       intersection(){
         hull(){
-          capsule(409.5,32.5,0.65,10.8,35.6,0.45);
-          capsule(409.5,32.5,26,14.2,40.5,0.5);
-          capsule(409.5,32.5,rf(409.5)+6,14.2,40.5,0.5);
+          capsule(SOCKET_X,32.5,0.65,10.8,35.6,0.45);
+          capsule(SOCKET_X,32.5,26,14.2,40.5,0.5);
+          capsule(SOCKET_X,32.5,rf(SOCKET_X)+6,14.2,40.5,0.5);
         }
         xzprism([[RX0,0],[RX1,0],[RX1,rf(RX1)-0.5],[RX0,rf(RX0)-0.5]],0,65);
       }
@@ -269,22 +271,22 @@ module frame(){
     yzprism([[194.5,14],[190,18.4],[194.5,18.4]],69,249);
     // inlet left and right adjustable fastening blocks (under ears).
     box(335,3,31.6,342,8.2,rf(338)+0.9);
-    box(335,73,31.8,360,82,rf(338)+0.9);
+    box(335,73,31.8,BODY,82,rf(338)+0.9);
     // front bridge supports on either side outside motor envelope.
     box(3,3,24,51,12,32);
     box(3,3,27,9,194.5,32);
     box(31,193.1,29,51,194.5,32);
     // Rear guard supports outside the rear roller envelope.
-    for(yy=[87,190]) box(350,yy-3,35,360,yy+3,39.6);
+    for(yy=[87,190]) box(350,yy-3,35,BODY,yy+3,39.6);
     // Lid seating rails; panels sit below outer rim at z150.
     box(3,5.3,143.5,351,10,147);
-    box(3,189,143.5,357,194.5,147);
+    box(3,189,143.5,BODY-wall,194.5,147);
     box(3,8,143.5,8,191,147);
-    box(352,69,143.5,357,191,147);
+    box(350,69,143.5,BODY-wall,191,147);
     // Fixed electronic bay cap, keeps cable space separated from waste.
-    box(3,197.5,146,357,217,150);
+    box(3,197.5,146,BODY-wall,217,150);
     // cover mounting columns inside side bay, away from gear swept volume.
-    for(q=[[4,2.5,81,40.5],[307,2.5,357,41],[95,45,205,127]])
+    for(q=[[4,2.5,81,40.5],[307,2.5,BODY-wall,41],[95,45,205,127]])
       for(x=[q[0]-2,q[2]-5.5]) box(x,212.7,max(base,q[1]-2),x+(q[0]==4 && x==q[0]-2?6.5:7.5),217.4,q[3]+2);
   }
 }
@@ -303,7 +305,7 @@ module shell_all(){
       }
       for(a=[A,B]) yslot(a,194.5-eps,Z,12.5,3+2*eps,a==B?3:0);
       // removable access covers; cover screw pilot in inside columns.
-      for(q=[[4,2.5,81,40.5],[307,2.5,357,41],[95,45,205,127]]){
+      for(q=[[4,2.5,81,40.5],[307,2.5,BODY-wall,41],[95,45,205,127]]){
         box(q[0],217-eps,q[1],q[2],220+eps,q[3]);
         for(x=[q[0]+2.7,q[2]-2.7],z=[q[1]+5,q[3]-5]) ycyl(x,212.5,z,2.55,5);
       }
@@ -328,7 +330,7 @@ module shell_all(){
       box(8,206.8,1.5,70,215.2,2.5);
       // removable skirt fastening from side; predrill if necessary.
       for(x=[70,190,220.5,317]) {ycyl(x,-eps,34.4,2.8,3.1); ycyl(x,194.4,34.4,2.8,3.2);}
-      for(yy=[87,190]) zhole(355,yy,35,2.55,5);
+      for(yy=[87,190]) zhole(BODY-5,yy,35,2.55,5);
       for(x=[15,195,215,340],y=[8,191.7]) zhole(x,y,143.5,2.55,4);
       // Align a joint at x=122; insert pin from exterior, eject via 1.6mm punch.
       ycyl(122,-eps,Z+R,2.6,3.1);
@@ -413,24 +415,24 @@ module wiper_clamp(){
     }
 }
 
-function guardz(x)=lerp(32.45,41.8,clamp((x-331.5)/(357-331.5),0,1));
+function guardz(x)=lerp(32.45,41.8,clamp((x-331.5)/(BODY-wall-331.5),0,1));
 module rear_guard(){
   difference(){
     union(){
-      for(s=[[331.5,335],[335,336],[336,350],[350,357]]) hull() for(x=s)
+      for(s=[[331.5,335],[335,336],[336,350],[350,BODY-wall]]) hull() for(x=s)
         box(x,ry(x)+2.5,guardz(x)-(x==331.5?0.65:2.4),x+eps,194.5,guardz(x));
       // flush mounting pads under rear portion, join rear case supports.
-      for(yy=[87,190]) box(352,yy-3,39.55,357,yy+3,guardz(357));
+      for(yy=[87,190]) box(350,yy-3,39.55,BODY-wall,yy+3,guardz(BODY-wall));
     }
     // sensor barrel clearance; after mounting, close remaining gap with
     // black removable flexible flashing so filament cannot enter return path.
     ycyl(IX,ry(IX)-2.5,rf(IX)+1.7,9.0,15.0);
     // Clearance for inlet mounting ear, the ear itself covers this notch.
     box(334.5,ry(338)+0.6,rf(338)+0.5,342.5,ry(338)+12.5,rf(338)+4.5);
-    for(yy=[87,190]) zhole(355,yy,39,3.4,5);
+    for(yy=[87,190]) zhole(BODY-5,yy,39,3.4,5);
   }
 }
-module rear_guard_print(){translate([-331.5,-(ry(357)+2.5),-31.30]) rear_guard();}
+module rear_guard_print(){translate([-331.5,-(ry(BODY-wall)+2.5),-31.30]) rear_guard();}
 
 // The lid is an access guard, not a certified safety interlock. Unplug before
 // removing it. Tool-fastened two segments; glue joined pairs if desired.
@@ -448,7 +450,7 @@ module lid_rear(){
   difference(){
     union(){
       box(205,5.65,147,350.8,194.2,150);
-      box(350.6,69.2,147,356.8,194.2,150);
+      box(350.6,69.2,147,BODY-wall-0.2,194.2,150);
     }
     for(y=[25,80,140]) box(204.9,y-0.25,145,215.3,y+18.25,147.45);
     for(x=[215,340],y=[8,191.7]) zhole(x,y,146.8,3.3,3.4);
@@ -553,7 +555,7 @@ module assembly(cut=false){
       color([0.38,0.46,0.53,0.75]) lid_front(); color([0.38,0.46,0.53,0.75]) lid_rear();
       color("lightgray") cover(4,2.5,81,40.5);
       color("lightgray") translate([111,222.4,20.5]) rotate([90,0,0]) pin_service_cover();
-      color("lightgray") cover(307,2.5,357,41);
+      color("lightgray") cover(307,2.5,BODY-wall,41);
       color("lightgray") cover(95,45,205,127,true);
     }
 }
@@ -639,7 +641,7 @@ else if(part=="rear_guard") rear_guard_print();
 else if(part=="lid_front") translate([-3.2,-5.65,-145.5]) lid_front();
 else if(part=="lid_rear") translate([-205,-5.65,-147]) lid_rear();
 else if(part=="cover_drive") cover_print(4,2.5,81,40.5);
-else if(part=="cover_idler") cover_print(307,2.5,357,41);
+else if(part=="cover_idler") cover_print(307,2.5,BODY-wall,41);
 else if(part=="cover_electronics") cover_print(95,45,205,127,true);
 else if(part=="pin_service_cover") pin_service_cover();
 else if(part=="front_diverter") translate([3,3,0]) front_diverter();

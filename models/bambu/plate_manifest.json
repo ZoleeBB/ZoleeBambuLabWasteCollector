@@ -28,7 +28,7 @@
     ],
     "total_instances": 20,
     "unique_parts": 10,
-    "bytes": 213126
+    "bytes": 212677
   },
   {
     "file": "P0_01_Tartaly_P1S_PETG.3mf",
@@ -105,7 +105,7 @@
     ],
     "total_instances": 23,
     "unique_parts": 20,
-    "bytes": 331772
+    "bytes": 331256
   },
   {
     "file": "P0_02_Futoszalag_P1S_PETG.3mf",
@@ -189,7 +189,7 @@
     ],
     "total_instances": 139,
     "unique_parts": 9,
-    "bytes": 300507
+    "bytes": 300055
   },
   {
     "file": "P0_03_Opcionalis_terelo_P1S_PETG.3mf",

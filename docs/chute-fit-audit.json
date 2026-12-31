@@ -1,22 +1,23 @@
 {
   "reference_bounds_mm": [
     [
-      361.5,
+      360.0,
       -159.300002,
       0.0
     ],
     [
-      432.5,
+      431.0,
       67.500002,
       197.0
     ]
   ],
   "socket_center_mm": [
-    409.5,
+    408,
     32.5
   ],
-  "body_rear_mm": 360,
-  "chute_first_x_mm": 361.5,
+  "body_rear_mm": 358,
+  "chute_first_x_mm": 360,
+  "nominal_clearance_mm": 2,
   "cases": [
     {
       "test": "assembled_fit",
