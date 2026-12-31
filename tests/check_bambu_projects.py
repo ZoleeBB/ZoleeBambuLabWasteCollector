@@ -51,9 +51,11 @@ def audit(path):
             n=pm['source_file'].removesuffix('.stl'); old=triangles(ROOT/'models'/f'{n}.stl')
             assert len(old)==len(t) and abs(volume(t)-volume(old))<=max(0.005,abs(volume(old))*1e-5),(n,volume(t),volume(old))
             assert cm['extruder']=='1' and int(cm['wall_loops'])>=4
+            height=cm.get('layer_height',cfg['layer_height'])
+            assert height in ('0.16','0.2')
             if n in ('link','pin_cap','sprocket','gear_axle','gear_motor','shaft_collar'):
                 assert cm['sparse_infill_density']=='100%' and cm['enable_support']=='0'
-                assert cfg['layer_height']=='0.16'
+                assert height=='0.16'
             if n=='link':assert cm['infill_direction']=='90' and int(cm['wall_loops'])==5
             if n.startswith('deck_') or n in ('inlet','motor_mount') or n.startswith('shell_'):assert cm['enable_support']=='1'
             # Data are centered, transformed into the bottom position per instance.
@@ -68,10 +70,10 @@ def audit(path):
             d=meta(p); assert int(d['plater_id'])==i+1 and d['filament_maps']=='1'
             for key in ('thumbnail_file','thumbnail_no_light_file','top_file'):assert d[key] in files
             ox=(i%cols)*307.2;oy=-(i//cols)*307.2
-            bounds=[]; pc=collections.Counter()
+            bounds=[]; pc=collections.Counter(); heights=set()
             for item in p.findall('model_instance'):
                 inst=meta(item);oid=int(inst['object_id']);ii=int(inst['instance_id']);assert (oid,ii) not in seen;seen.add((oid,ii))
-                n,v,area,cm=data[oid]; tr=build[oid][ii]
+                n,v,area,cm=data[oid]; tr=build[oid][ii]; heights.add(cm.get('layer_height',cfg['layer_height']))
                 v=v+tr-np.array([ox,oy,0]);lo=v.min(0);hi=v.max(0)
                 assert abs(lo[2])<1e-4 and hi[2]<256,(n,lo,hi)
                 margin=float(cm['brim_width'])
@@ -81,18 +83,40 @@ def audit(path):
                 assert not intersects(b,(0,0,18,28))
                 assert not any(intersects(b,b2) for b2 in bounds)
                 bounds.append(b);pc[n]+=1;parts[n]+=1
-            rows.append({'plate':i+1,'name':d['plater_name'],'instances':sum(pc.values()),'parts':dict(pc),'pass':True})
+            assert len(heights)==1,(path,i,heights)
+            rows.append({'plate':i+1,'name':d['plater_name'],'layer_height':next(iter(heights)),'instances':sum(pc.values()),'parts':dict(pc),'pass':True})
         assert seen=={(oid,i) for oid,ar in build.items() for i in range(len(ar))}
         return {'file':path.name,'printer':cfg['printer_model'],'nozzle':cfg['nozzle_diameter'][0],
                 'material':cfg['filament_type'][0],'layer_height':cfg['layer_height'],'objects':sum(parts.values()),
                 'unique_meshes':len(data),'plates':rows,'pass':True},parts
 if __name__=='__main__':
-    paths=sorted((ROOT/'models/bambu').glob('*.3mf'));assert len(paths)==4
-    allrows=[]; total=collections.Counter()
+    paths=sorted((ROOT/'models/bambu').glob('*.3mf'));assert len(paths)==5
+    allrows=[]; total=collections.Counter(); combined=None; per_part_reference={}
     for path in paths:
         r,c=audit(path);allrows.append(r)
-        if '00_Proba' not in path.name:total.update(c)
+        if 'Teljes_gyujto' in path.name:
+            assert c==collections.Counter(PARTS)
+            assert len(r['plates'])==18 and r['plates'][0]['parts']=={'inlet':1,'motor_mount':1}
+            assert r['plates'][-1]['parts']=={'front_diverter':1}
+            combined=r
+        elif '00_Proba' not in path.name:
+            total.update(c)
+            with zipfile.ZipFile(path) as z:
+                cfg=json.loads(z.read('Metadata/project_settings.config'))
+                for o in root(z,'Metadata/model_settings.config').findall('object'):
+                    n=meta(o.find('part'))['source_file'].removesuffix('.stl'); opts=meta(o)
+                    per_part_reference[n]={k:v for k,v in opts.items() if k not in ('name','extruder')}
+                    per_part_reference[n].update({k:cfg[k] for k in ('layer_height','top_shell_layers','bottom_shell_layers','top_shell_thickness','bottom_shell_thickness')})
         print(f"PASS {path.name}: {len(r['plates'])} plates, {r['objects']} instances",file=sys.stderr)
     assert total==collections.Counter(PARTS),(total,PARTS)
-    print(json.dumps({'status':'PASS','projects':allrows,'production_counts':dict(total),
+    assert combined is not None
+    with zipfile.ZipFile(ROOT/'models/bambu'/combined['file']) as z:
+        cfg=json.loads(z.read('Metadata/project_settings.config'))
+        assert cfg['layer_height']=='0.16' and len(cfg['wipe_tower_x'])==18
+        for o in root(z,'Metadata/model_settings.config').findall('object'):
+            n=meta(o.find('part'))['source_file'].removesuffix('.stl'); overrides=meta(o)
+            assert n in per_part_reference
+            for k,v in per_part_reference[n].items():
+                assert overrides.get(k)==v,(n,k,overrides.get(k),v)
+    print(json.dumps({'status':'PASS','projects':allrows,'production_counts':dict(total),'combined_counts':dict(total),'combined_parameters_match_split_projects':True,
         'limitations':'ZIP/XML/mesh/settings/bounds/count validation only; not a Bambu Studio slice or physical print.'},indent=2,ensure_ascii=False))

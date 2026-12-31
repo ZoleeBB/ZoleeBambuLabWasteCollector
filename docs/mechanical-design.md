@@ -39,7 +39,7 @@
 
 ## Digitális ellenőrzés
 
-A [mesh-audit.json](mesh-audit.json) a 30 STL bináris hálóját ellenőrzi: zárt, következetesen orientált, egy komponens, degenerált háromszög és nem-manifold él nélkül. Minden egyedi darab legnagyobb befoglaló mérete legfeljebb 220 mm (245 mm-es tesztkorlát). A teljes, tömör térfogat körülbelül 1752 cm³; PETG 1,27 g/cm³ sűrűséggel kb. 2,23 kg elméleti tömör tömeg, nem szeletelőből mért fogyasztás. A prototípushoz és tartalékhoz 3 kg rendelkezésre álló filament célszerű; szeletelővel pontosítandó.
+A [mesh-audit.json](mesh-audit.json) a 30 STL bináris hálóját ellenőrzi: zárt, következetesen orientált, egy komponens, degenerált háromszög és nem-manifold él nélkül. Minden egyedi darab legnagyobb befoglaló mérete legfeljebb 220 mm (245 mm-es tesztkorlát). A teljes, tömör térfogat körülbelül 1749 cm³; PETG 1,27 g/cm³ sűrűséggel kb. 2,22 kg elméleti tömör tömeg, nem szeletelőből mért fogyasztás. A prototípushoz és tartalékhoz 3 kg rendelkezésre álló filament célszerű; szeletelővel pontosítandó.
 A [check_interference.sh](../tests/check_interference.sh) OpenSCAD Boolean metszéssel vizsgálja a csuklók kiválasztott szögeit, a körbefutást, a fémcsapot, a fogaskerekek kiválasztott forgási fázisait, a motor és a hajtómű burkolatának helyét és a mozgó szalag burkolófelületét. Ez **nem** szilárdsági, súrlódási, áramlási, dinamikai vagy fizikai vizsgálat. A toleranciákat, anyagot, motoráramot, elakadást, csatlakozót, optikai jelet és tényleges kapacitást még igazolni kell.
 A 20 sikeres teszt nyers eredménye: [interference-audit.txt](interference-audit.txt).
 

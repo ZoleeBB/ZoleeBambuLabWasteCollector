@@ -125,6 +125,20 @@ PROJECTS=[
  ('P0_01_Tartaly_P1S_PETG.3mf',body,0.20,'body'),
  ('P0_02_Futoszalag_P1S_PETG.3mf',drive,0.16,'precise'),
  ('P0_03_Opcionalis_terelo_P1S_PETG.3mf',optional,0.20,'body')]
+# The complete production project (no duplicate test pieces). Start with the
+# inlet/motor mount so fit may be tested before committing to the large shells.
+# Each individual plate has a uniform object layer height.
+COMBINED_NAME='P0_2_Teljes_gyujto_P1S_PETG.3mf'
+combined_order=[drive[-1]]+drive[:-1]+body+optional
+combined=[]
+for i,p in enumerate(combined_order,1):
+    label=p['name']
+    if label[:2].isdigit() and label[2:5]==' – ':label=label[5:]
+    combined.append(plate(f'{i:02d} – {label}',*p['items']))
+COMBINED=(COMBINED_NAME,combined,0.16,'mixed')
+PRECISE_PARTS={n for p in drive for n,_,_ in p['items']}
+def effective_layer(n,layer,group):
+    return (0.16 if n in PRECISE_PARTS else 0.20) if group=='mixed' else layer
 def overlaps(a,b):
     return min(a[2],b[2])-max(a[0],b[0])>1e-5 and min(a[3],b[3])-max(a[1],b[1])>1e-5
 def padded(n,x,y):
@@ -162,7 +176,7 @@ def profile(layer,group,nplates):
     a=json.loads((ROOT/'tools/p1s_petg_base.json').read_text())
     # Values from Generic PETG, reduce speed to protect bond quality and accurate fits.
     # BambuStudio process has two direct-drive variant fields; keep both correctly sized.
-    precise=group=='precise'
+    precise=group in ('precise','mixed')
     changes={'layer_height':str(layer),'initial_layer_print_height':'0.2',
         'wall_loops':'5' if precise else '4','top_shell_layers':'6' if precise else '5',
         'bottom_shell_layers':'6' if precise else '5','top_shell_thickness':'0.96' if precise else '1',
@@ -190,12 +204,23 @@ def profile(layer,group,nplates):
     a['different_settings_to_system']=[';'.join(sorted(k for k in changes if k not in ('print_settings_id','wipe_tower_x','wipe_tower_y'))),
         'filament_max_volumetric_speed;filament_colour', '']
     return a
-def obj_options(n,layer):
+def obj_options(n,layer,group):
+    layer=effective_layer(n,layer,group)
     density,walls,brim,support,angle=part_opts(n)
     cfg={'name':LABELS[n],'extruder':'1','wall_loops':str(walls),'sparse_infill_density':density,
          'sparse_infill_pattern':'alignedrectilinear' if density=='100%' else 'gyroid',
          'infill_direction':str(angle),'brim_type':'outer_only','brim_width':str(brim),
          'enable_support':'0' if support=='none' else '1'}
+    if group=='mixed':
+        # Set the layer height on each object (Bambu Studio Object process
+        # settings). Keep a conservative global 0.16 profile as fallback;
+        # use 1 mm nominal solid skin on larger structural components.
+        precise=layer==0.16
+        cfg.update({'layer_height':str(layer),
+                    'top_shell_layers':'6' if precise else '5',
+                    'bottom_shell_layers':'6' if precise else '5',
+                    'top_shell_thickness':'0.96' if precise else '1',
+                    'bottom_shell_thickness':'0.96' if precise else '1'})
     if support!='none':
         cfg.update({'support_type':'tree(auto)' if support=='tree' else 'normal(auto)',
                     'support_on_build_plate_only':'1','support_threshold_angle':'30',
@@ -207,7 +232,7 @@ def gen(filename,plates,layer,group):
     validate_layout(plates); counts=collections.Counter(n for p in plates for n,_,_ in p['items'])
     root=model_root(); md(root,'Application','BambuStudio-02.09.02.65')
     md(root,'BambuStudio:3mfVersion','1');md(root,'Title',filename[:-4])
-    md(root,'Description','Zolee Bambu Lab Waste Collector P0 – unsliced original project; generated for P1S 0.4 mm / Generic PETG.')
+    md(root,'Description','Zolee Bambu Lab Waste Collector P0.2 – unsliced original project; generated for P1S 0.4 mm / Generic PETG.')
     res=e(root,N('resources')); build=e(root,N('build'),**{'{'+PROD+'}UUID':U(filename+'/build')})
     config=ET.Element('config')
     relations=ET.Element('Relationships',{'xmlns':REL})
@@ -231,7 +256,7 @@ def gen(filename,plates,layer,group):
         for f in idx.reshape(-1,3):e(ff,N('triangle'),v1=int(f[0]),v2=int(f[1]),v3=int(f[2]))
         allfiles[path.lstrip('/')]=xml(sub)
         ob=e(config,'object',id=oid)
-        for k,val in obj_options(n,layer).items():meta(ob,k,val)
+        for k,val in obj_options(n,layer,group).items():meta(ob,k,val)
         e(ob,'metadata',face_count=len(a))
         part=e(ob,'part',id=partid,subtype='normal_part',uuid=U(filename+f'/configpart/{n}'))
         meta(part,'name',n+'.stl');meta(part,'matrix',IDMAT)
@@ -271,13 +296,20 @@ def gen(filename,plates,layer,group):
     out=OUT/filename
     with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
         for path,data in sorted(allfiles.items()):z.writestr(path,data)
-    result={'file':filename,'layer_mm':layer,'plates':[{'name':p['name'],'objects':len(p['items']),'parts':dict(collections.Counter(n for n,_,_ in p['items']))} for p in plates],'total_instances':sum(counts.values()),'unique_parts':len(counts),'bytes':out.stat().st_size}
+    result={'file':filename,'layer_mm':layer,'plates':[{'name':p['name'],'objects':len(p['items']),'parts':dict(collections.Counter(n for n,_,_ in p['items'])),'layer_mm':effective_layer(p['items'][0][0],layer,group)} for p in plates],'total_instances':sum(counts.values()),'unique_parts':len(counts),'bytes':out.stat().st_size}
     print(json.dumps(result,ensure_ascii=False),flush=True)
     return result
 if __name__=='__main__':
     expected=collections.Counter(PARTS)
     actual=collections.Counter(n for _,ps,_,_ in PROJECTS[1:] for p in ps for n,_,_ in p['items'])
     assert actual==expected,(actual-expected,expected-actual)
-    for filename,ps,_,_ in PROJECTS:validate_layout(ps)
-    result=[gen(*p) for p in PROJECTS]
-    (OUT/'plate_manifest.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')
+    assert collections.Counter(n for p in combined for n,_,_ in p['items'])==expected
+    for p in combined:assert len({effective_layer(n,0.16,'mixed') for n,_,_ in p['items']})==1
+    for filename,ps,_,_ in PROJECTS+[COMBINED]:validate_layout(ps)
+    manifest=OUT/'plate_manifest.json'
+    if '--combined-only' in sys.argv:
+        result=[p for p in json.loads(manifest.read_text()) if p['file']!=COMBINED_NAME]
+        result.append(gen(*COMBINED))
+    else:
+        result=[gen(*p) for p in PROJECTS+[COMBINED]]
+    manifest.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')

@@ -183,12 +183,12 @@
     "part": "shell_rear",
     "faces": 5856,
     "extent_mm": [
-      155.0,
+      153.0,
       220.0,
       150.0
     ],
     "min_z_mm": 0.0,
-    "volume_cm3": 366.994,
+    "volume_cm3": 364.372,
     "components": 1,
     "nonmanifold_edges": 0,
     "inconsistent_edges": 0,

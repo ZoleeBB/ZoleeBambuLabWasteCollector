@@ -6,6 +6,7 @@
 - [x] 30 STL export és hálóellenőrzés; négy, P1S PETG beállításokat tartalmazó Bambu Studio 3MF projekt.
 - [x] Csúszda meglévő oldalfalainak figyelembevétele, a teljes CAD rövidítése és a fogadórész módosítása; a meglévő csúszda referencia mesh-ével digitális illesztés-ellenőrzés.
 - [x] A 360 mm közvetlenül mért oldalfalpozíció alapján 358 mm-es héj és korrigált adapter; újragenerált 3MF projektek.
+- [x] Teljes P0.2 nyomtatási készlet egyetlen, 18 tálcás Bambu Studio 3MF projektben, 163 példány; tárgyszintű paraméterek és darabszám ellenőrzése.
 - [x] Alkatrészlista és próba/összeszerelési útmutató.
 - [ ] Fizikai próba: csúszda illesztőnyelv és rámpa, csap/dugó/3 lánctag, csapágy, motortartó.
 - [ ] Próbák alapján CAD revízió; csak utána a teljes méretű nyomtatás és összeszerelés.

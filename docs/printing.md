@@ -2,9 +2,23 @@
 
 P1S, 0,4 mm fúvóka, Textured PEI Plate, egyetlen Generic PETG filament. A fájlok natív Bambu 3MF-projektstruktúrával, tálcákkal és szerkeszthető folyamat-/tárgyszintű paraméterekkel készültek. Nincs bennük kész g-code, nem indítanak nyomtatást. A korábbi P0 és P0.1 változatok helyett a P0.2 geometriát tartalmazzák.
 
+**Ajánlott teljes projekt: [P0_2_Teljes_gyujto_P1S_PETG.3mf](../models/bambu/P0_2_Teljes_gyujto_P1S_PETG.3mf).** Egyetlen 3MF-ben 18 tálca, 30 különböző alkatrésztípus, összesen 163 nyomtatandó példány (162 szükséges + 1 opcionális terelő). A próbaprojekt többletdarabjait nem duplikálja.
+
+| Tálca az egyesített projektben | Tartalom | Réteg |
+|---|---|---:|
+| 1 | Csúszdafogadó és motortartó (először ezt próbáld) | 0,16 mm |
+| 2–8 | 62 lánctag és 62 csapzáró dugó, hét tálcán | 0,16 mm |
+| 9 | 6 lánckerék, 4 csapágyhordozó, 2 fogaskerék, 1 tengelygallér | 0,16 mm |
+| 10–17 | Két héj, két tető, belső vezetők, gát, szervizfedelek, tartók, 4 illesztőkulcs | 0,20 mm |
+| 18 | Opcionális terelő – csak a hulladékteszt után | 0,20 mm |
+
+A rétegmagasság, falak, felső/alsó héjak, kitöltés, támasz, perem és kitöltési irány tárgyanként vannak beállítva. Minden tálcán egységes az effektív rétegmagasság. Az egyesített projekt globálisan a finomabb, konzervatív 0,16 mm-es profilból indul (35 mm/s külső fal, 55 mm/s belső fal); a nagyobb szerkezeti darabok 0,20 mm-es tárgyszintű felülbírálást kapnak, de az óvatos sebesség közös. Ez lassabb lehet, mint a korábbi külön testprojekt. A Bambu Studio Tárgyak (Objects) beállításainál láthatók az egyéni értékek; szeleteléskor ellenőrizd azokat. Az egyesített, 18 tálcás projektet **nem kell a részprojektekkel együtt kinyomtatni**. A meglévő csúszda, fémcsapok, tengelyek, csapágyak, szilikon és elektronika nem nyomtatandó alkatrészek.
+
+A korábbi részprojektek továbbra is rendelkezésre állnak (pl. rövid próba céljára):
+
 | Projekt | Tálca | Tartalom |
 |---|---:|---|
-| [P0_00_Proba_P1S_PETG.3mf](../models/bambu/P0_00_Proba_P1S_PETG.3mf) | 2 | 20 próbadarab; 1. szalag/hajtás, 2. javított csúszdafogadó és motortartó. A csúszda miatt kezdj a **2. tálcával**. |
+| [P0_00_Proba_P1S_PETG.3mf](../models/bambu/P0_00_Proba_P1S_PETG.3mf) | 2 | 20 próbadarab; 1. szalag/hajtás, 2. javított csúszdafogadó és motortartó. A csúszda miatt ebben a külön próbaprojektben a **2. tálcával** kezdj. |
 | [P0_01_Tartaly_P1S_PETG.3mf](../models/bambu/P0_01_Tartaly_P1S_PETG.3mf) | 8 | Két héj, két tető, két támasz, gát/peremek, fedelek és tartók. |
 | [P0_02_Futoszalag_P1S_PETG.3mf](../models/bambu/P0_02_Futoszalag_P1S_PETG.3mf) | 9 | 6×9 + 1×8 = 62 lánctag és 62 csapdugó, hajtás és csatlakozó. |
 | [P0_03_Opcionalis_terelo_P1S_PETG.3mf](../models/bambu/P0_03_Opcionalis_terelo_P1S_PETG.3mf) | 1 | Kísérleti terelő; csak akkor nyomtasd, ha a hulladékáramlás próba indokolja. |
@@ -36,4 +50,4 @@ A [bambu-project-audit.json](bambu-project-audit.json) a tényleges 3MF ZIP/XML 
 
 A nyomtatás indítása előtt a Bambu Studio szeletelő előnézetében ellenőrizd a támaszokat, az első réteget, a fogaskerekek/nyelv méreteit, a tálca típusát, és az AMS-ben a tényleges PETG-t. Különösen a hosszú héjak belső ledge-jeit és a 19,5 mm-es elektronikai rekesz áthidalását: ott ne maradjon eltávolíthatatlan támasz. A 3MF-ek nem hardveres teszt eredményei.
 
-Újragenerálás: `python3 tools/make_bambu_projects.py`, majd `python3 tests/check_bambu_projects.py`. A `tools/p1s_petg_base.json` a korábban csatolt P1S projekt technikai nyomtató-/PETG-konfigurációjából származó, egyetlen filamentre leegyszerűsített beállítás; a csúszda geometriája, képei, licencadatai, felhasználónév és hálózati hozzáférési adatok nem részei a projektnek.
+Újragenerálás: `python3 tools/make_bambu_projects.py` (csak az egyesített projekt: `python3 tools/make_bambu_projects.py --combined-only`), majd `python3 tests/check_bambu_projects.py`. A `tools/p1s_petg_base.json` a korábban csatolt P1S projekt technikai nyomtató-/PETG-konfigurációjából származó, egyetlen filamentre leegyszerűsített beállítás; a csúszda geometriája, képei, licencadatai, felhasználónév és hálózati hozzáférési adatok nem részei a projektnek.

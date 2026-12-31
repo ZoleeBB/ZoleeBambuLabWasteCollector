@@ -13,6 +13,7 @@
         {
           "plate": 1,
           "name": "Próba 1 – szalag és hajtás",
+          "layer_height": "0.16",
           "instances": 18,
           "parts": {
             "link": 3,
@@ -29,6 +30,7 @@
         {
           "plate": 2,
           "name": "Próba 2 – csúszda és motortartó",
+          "layer_height": "0.16",
           "instances": 2,
           "parts": {
             "inlet": 1,
@@ -51,6 +53,7 @@
         {
           "plate": 1,
           "name": "01 – Első tartályhéj",
+          "layer_height": "0.2",
           "instances": 1,
           "parts": {
             "shell_front": 1
@@ -60,6 +63,7 @@
         {
           "plate": 2,
           "name": "02 – Hátsó tartályhéj",
+          "layer_height": "0.2",
           "instances": 1,
           "parts": {
             "shell_rear": 1
@@ -69,6 +73,7 @@
         {
           "plate": 3,
           "name": "03 – Első tető és 4 illesztőkulcs",
+          "layer_height": "0.2",
           "instances": 5,
           "parts": {
             "lid_front": 1,
@@ -79,6 +84,7 @@
         {
           "plate": 4,
           "name": "04 – Hátsó tető",
+          "layer_height": "0.2",
           "instances": 1,
           "parts": {
             "lid_rear": 1
@@ -88,6 +94,7 @@
         {
           "plate": 5,
           "name": "05 – Első belső szalagtámasz",
+          "layer_height": "0.2",
           "instances": 1,
           "parts": {
             "deck_front": 1
@@ -97,6 +104,7 @@
         {
           "plate": 6,
           "name": "06 – Hátsó belső szalagtámasz",
+          "layer_height": "0.2",
           "instances": 1,
           "parts": {
             "deck_rear": 1
@@ -106,6 +114,7 @@
         {
           "plate": 7,
           "name": "07 – Elülső gát, oldalperemek és hátsó gát",
+          "layer_height": "0.2",
           "instances": 7,
           "parts": {
             "skirt_left_front": 1,
@@ -121,6 +130,7 @@
         {
           "plate": 8,
           "name": "08 – Szervizfedelek és elektronikai tartók",
+          "layer_height": "0.2",
           "instances": 6,
           "parts": {
             "cover_electronics": 1,
@@ -147,6 +157,7 @@
         {
           "plate": 1,
           "name": "Lánctag 1/7 – 9 db + 9 dugó",
+          "layer_height": "0.16",
           "instances": 18,
           "parts": {
             "link": 9,
@@ -157,6 +168,7 @@
         {
           "plate": 2,
           "name": "Lánctag 2/7 – 9 db + 9 dugó",
+          "layer_height": "0.16",
           "instances": 18,
           "parts": {
             "link": 9,
@@ -167,6 +179,7 @@
         {
           "plate": 3,
           "name": "Lánctag 3/7 – 9 db + 9 dugó",
+          "layer_height": "0.16",
           "instances": 18,
           "parts": {
             "link": 9,
@@ -177,6 +190,7 @@
         {
           "plate": 4,
           "name": "Lánctag 4/7 – 9 db + 9 dugó",
+          "layer_height": "0.16",
           "instances": 18,
           "parts": {
             "link": 9,
@@ -187,6 +201,7 @@
         {
           "plate": 5,
           "name": "Lánctag 5/7 – 9 db + 9 dugó",
+          "layer_height": "0.16",
           "instances": 18,
           "parts": {
             "link": 9,
@@ -197,6 +212,7 @@
         {
           "plate": 6,
           "name": "Lánctag 6/7 – 9 db + 9 dugó",
+          "layer_height": "0.16",
           "instances": 18,
           "parts": {
             "link": 9,
@@ -207,6 +223,7 @@
         {
           "plate": 7,
           "name": "Lánctag 7/7 – 8 db + 8 dugó",
+          "layer_height": "0.16",
           "instances": 16,
           "parts": {
             "link": 8,
@@ -217,6 +234,7 @@
         {
           "plate": 8,
           "name": "08 – Fogaskerekek, lánckerekek, csapágyhordozók",
+          "layer_height": "0.16",
           "instances": 13,
           "parts": {
             "sprocket": 6,
@@ -230,6 +248,7 @@
         {
           "plate": 9,
           "name": "09 – Csúszdacsatlakozó és motortartó",
+          "layer_height": "0.16",
           "instances": 2,
           "parts": {
             "inlet": 1,
@@ -252,6 +271,223 @@
         {
           "plate": 1,
           "name": "Opcionális – csak a hulladékteszt után",
+          "layer_height": "0.2",
+          "instances": 1,
+          "parts": {
+            "front_diverter": 1
+          },
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "file": "P0_2_Teljes_gyujto_P1S_PETG.3mf",
+      "printer": "Bambu Lab P1S",
+      "nozzle": "0.4",
+      "material": "PETG",
+      "layer_height": "0.16",
+      "objects": 163,
+      "unique_meshes": 30,
+      "plates": [
+        {
+          "plate": 1,
+          "name": "01 – Csúszdacsatlakozó és motortartó",
+          "layer_height": "0.16",
+          "instances": 2,
+          "parts": {
+            "inlet": 1,
+            "motor_mount": 1
+          },
+          "pass": true
+        },
+        {
+          "plate": 2,
+          "name": "02 – Lánctag 1/7 – 9 db + 9 dugó",
+          "layer_height": "0.16",
+          "instances": 18,
+          "parts": {
+            "link": 9,
+            "pin_cap": 9
+          },
+          "pass": true
+        },
+        {
+          "plate": 3,
+          "name": "03 – Lánctag 2/7 – 9 db + 9 dugó",
+          "layer_height": "0.16",
+          "instances": 18,
+          "parts": {
+            "link": 9,
+            "pin_cap": 9
+          },
+          "pass": true
+        },
+        {
+          "plate": 4,
+          "name": "04 – Lánctag 3/7 – 9 db + 9 dugó",
+          "layer_height": "0.16",
+          "instances": 18,
+          "parts": {
+            "link": 9,
+            "pin_cap": 9
+          },
+          "pass": true
+        },
+        {
+          "plate": 5,
+          "name": "05 – Lánctag 4/7 – 9 db + 9 dugó",
+          "layer_height": "0.16",
+          "instances": 18,
+          "parts": {
+            "link": 9,
+            "pin_cap": 9
+          },
+          "pass": true
+        },
+        {
+          "plate": 6,
+          "name": "06 – Lánctag 5/7 – 9 db + 9 dugó",
+          "layer_height": "0.16",
+          "instances": 18,
+          "parts": {
+            "link": 9,
+            "pin_cap": 9
+          },
+          "pass": true
+        },
+        {
+          "plate": 7,
+          "name": "07 – Lánctag 6/7 – 9 db + 9 dugó",
+          "layer_height": "0.16",
+          "instances": 18,
+          "parts": {
+            "link": 9,
+            "pin_cap": 9
+          },
+          "pass": true
+        },
+        {
+          "plate": 8,
+          "name": "08 – Lánctag 7/7 – 8 db + 8 dugó",
+          "layer_height": "0.16",
+          "instances": 16,
+          "parts": {
+            "link": 8,
+            "pin_cap": 8
+          },
+          "pass": true
+        },
+        {
+          "plate": 9,
+          "name": "09 – Fogaskerekek, lánckerekek, csapágyhordozók",
+          "layer_height": "0.16",
+          "instances": 13,
+          "parts": {
+            "sprocket": 6,
+            "bearing_carrier": 4,
+            "gear_motor": 1,
+            "gear_axle": 1,
+            "shaft_collar": 1
+          },
+          "pass": true
+        },
+        {
+          "plate": 10,
+          "name": "10 – Első tartályhéj",
+          "layer_height": "0.2",
+          "instances": 1,
+          "parts": {
+            "shell_front": 1
+          },
+          "pass": true
+        },
+        {
+          "plate": 11,
+          "name": "11 – Hátsó tartályhéj",
+          "layer_height": "0.2",
+          "instances": 1,
+          "parts": {
+            "shell_rear": 1
+          },
+          "pass": true
+        },
+        {
+          "plate": 12,
+          "name": "12 – Első tető és 4 illesztőkulcs",
+          "layer_height": "0.2",
+          "instances": 5,
+          "parts": {
+            "lid_front": 1,
+            "splice_key": 4
+          },
+          "pass": true
+        },
+        {
+          "plate": 13,
+          "name": "13 – Hátsó tető",
+          "layer_height": "0.2",
+          "instances": 1,
+          "parts": {
+            "lid_rear": 1
+          },
+          "pass": true
+        },
+        {
+          "plate": 14,
+          "name": "14 – Első belső szalagtámasz",
+          "layer_height": "0.2",
+          "instances": 1,
+          "parts": {
+            "deck_front": 1
+          },
+          "pass": true
+        },
+        {
+          "plate": 15,
+          "name": "15 – Hátsó belső szalagtámasz",
+          "layer_height": "0.2",
+          "instances": 1,
+          "parts": {
+            "deck_rear": 1
+          },
+          "pass": true
+        },
+        {
+          "plate": 16,
+          "name": "16 – Elülső gát, oldalperemek és hátsó gát",
+          "layer_height": "0.2",
+          "instances": 7,
+          "parts": {
+            "skirt_left_front": 1,
+            "skirt_left_rear": 1,
+            "skirt_right_front": 1,
+            "skirt_right_rear": 1,
+            "bridge": 1,
+            "wiper_clamp": 1,
+            "rear_guard": 1
+          },
+          "pass": true
+        },
+        {
+          "plate": 17,
+          "name": "17 – Szervizfedelek és elektronikai tartók",
+          "layer_height": "0.2",
+          "instances": 6,
+          "parts": {
+            "cover_electronics": 1,
+            "pcb_tray": 1,
+            "cover_drive": 1,
+            "cover_idler": 1,
+            "pin_service_cover": 1,
+            "xiao_holder": 1
+          },
+          "pass": true
+        },
+        {
+          "plate": 18,
+          "name": "18 – Opcionális – csak a hulladékteszt után",
+          "layer_height": "0.2",
           "instances": 1,
           "parts": {
             "front_diverter": 1
@@ -294,5 +530,38 @@
     "motor_mount": 1,
     "front_diverter": 1
   },
+  "combined_counts": {
+    "shell_front": 1,
+    "shell_rear": 1,
+    "lid_front": 1,
+    "splice_key": 4,
+    "lid_rear": 1,
+    "deck_front": 1,
+    "deck_rear": 1,
+    "skirt_left_front": 1,
+    "skirt_left_rear": 1,
+    "skirt_right_front": 1,
+    "skirt_right_rear": 1,
+    "bridge": 1,
+    "wiper_clamp": 1,
+    "rear_guard": 1,
+    "cover_electronics": 1,
+    "pcb_tray": 1,
+    "cover_drive": 1,
+    "cover_idler": 1,
+    "pin_service_cover": 1,
+    "xiao_holder": 1,
+    "link": 62,
+    "pin_cap": 62,
+    "sprocket": 6,
+    "bearing_carrier": 4,
+    "gear_motor": 1,
+    "gear_axle": 1,
+    "shaft_collar": 1,
+    "inlet": 1,
+    "motor_mount": 1,
+    "front_diverter": 1
+  },
+  "combined_parameters_match_split_projects": true,
   "limitations": "ZIP/XML/mesh/settings/bounds/count validation only; not a Bambu Studio slice or physical print."
 }
