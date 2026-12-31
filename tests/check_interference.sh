@@ -18,7 +18,7 @@ run() {
 export -f run
 export tmp
 {
-  for name in test_gear_case test_envelope test_motor test_pin test_wrap; do echo "$name 0"; done
+  for name in test_gear_case test_envelope test_motor test_pin test_wrap test_clamp_bridge test_lids_shell test_lid_pair test_elec_panel test_wiper_skirt; do echo "$name 0"; done
   for a in -5 0 15 30 45 60; do echo "test_hinge $a"; done
   for a in 0 2 4 6 8 10 12 14 16; do echo "test_gears $a"; done
 } | xargs -P "${JOBS:-2}" -n2 bash -c 'run "$0" "$1" "$tmp/$0-$1"'

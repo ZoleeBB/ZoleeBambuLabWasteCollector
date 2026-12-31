@@ -1,4 +1,4 @@
-# Fejlesztési státusz – P0.2
+# Fejlesztési státusz – P0.3
 2026-12-31
 
 - [x] Meglévő kosár méretkiértékelése, eredeti csúszda újranyomtatása nélkül.
@@ -6,7 +6,8 @@
 - [x] 30 STL export és hálóellenőrzés; négy, P1S PETG beállításokat tartalmazó Bambu Studio 3MF projekt.
 - [x] Csúszda meglévő oldalfalainak figyelembevétele, a teljes CAD rövidítése és a fogadórész módosítása; a meglévő csúszda referencia mesh-ével digitális illesztés-ellenőrzés.
 - [x] A 360 mm közvetlenül mért oldalfalpozíció alapján 358 mm-es héj és korrigált adapter; újragenerált 3MF projektek.
-- [x] Teljes P0.2 nyomtatási készlet egyetlen, 18 tálcás Bambu Studio 3MF projektben, 163 példány; tárgyszintű paraméterek és darabszám ellenőrzése.
+- [x] Teljes P0.3 nyomtatási készlet egyetlen, 18 tálcás Bambu Studio 3MF projektben, 163 példány; tárgyszintű paraméterek és darabszám ellenőrzése.
+- [x] 120 mm-es ház, áthelyezett elektronikafedél és fogózsebek; 1,5 mm-es szilikonlehúzó, szabási vázlat.
 - [x] Alkatrészlista és próba/összeszerelési útmutató.
 - [ ] Fizikai próba: csúszda illesztőnyelv és rámpa, csap/dugó/3 lánctag, csapágy, motortartó.
 - [ ] Próbák alapján CAD revízió; csak utána a teljes méretű nyomtatás és összeszerelés.
@@ -15,4 +16,4 @@
 - [ ] Firmware (MQTT + HTTP, Loxone-közvetlen kapcsolat nélkül), teszt és végleges BOM.
 - [ ] Üres és terhelt, felügyelt hosszú futásteszt, elakadási tesztek.
 
-A mechanika jelenleg 150 mm magas; 120 mm javasolt alternatíva, felhasználói döntésig a CAD és 3MF változatlan. A P0 digitális prototípus. Nem minősített, a valós működés és a 8–10 órás megbízhatóság még nem igazolt. Az első lépés a próbatálca, nem a teljes nyomtatás. A következő fejlesztési pontot ez a dokumentum rögzíti.
+A P0.3 tartály 120 mm magas, a meglévő 1,5 mm-es szilikonhoz új lejtős híd és szorító készült; az összes 3MF és érintett STL újragenerálva. A fogadórész és a hajtás mérete változatlan. A P0 digitális prototípus. Nem minősített, a valós működés és a 8–10 órás megbízhatóság még nem igazolt. Az első lépés a próbatálca, nem a teljes nyomtatás. A következő fejlesztési pontot ez a dokumentum rögzíti.

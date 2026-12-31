@@ -38,7 +38,7 @@ def rz(a):
     t=math.radians(a); c,s=math.cos(t),math.sin(t)
     return np.array([[c,-s,0],[s,c,0],[0,0,1]])
 def mat_for(name):
-    if name in ['lid_front','lid_rear','bridge']:return rx(180)
+    if name in ['lid_front','lid_rear']:return rx(180)
     if name.startswith('skirt_left'):return rz(90)@rx(90) # y-min mounting face on plate
     if name.startswith('skirt_right'):return rz(90)@rx(-90) # y-max mounting face on plate
     if name=='motor_mount':return rx(-90) # motor mounting face on plate: shaft hole vertical
@@ -128,7 +128,7 @@ PROJECTS=[
 # The complete production project (no duplicate test pieces). Start with the
 # inlet/motor mount so fit may be tested before committing to the large shells.
 # Each individual plate has a uniform object layer height.
-COMBINED_NAME='P0_2_Teljes_gyujto_P1S_PETG.3mf'
+COMBINED_NAME='P0_3_Teljes_gyujto_P1S_PETG.3mf'
 combined_order=[drive[-1]]+drive[:-1]+body+optional
 combined=[]
 for i,p in enumerate(combined_order,1):
@@ -232,7 +232,7 @@ def gen(filename,plates,layer,group):
     validate_layout(plates); counts=collections.Counter(n for p in plates for n,_,_ in p['items'])
     root=model_root(); md(root,'Application','BambuStudio-02.09.02.65')
     md(root,'BambuStudio:3mfVersion','1');md(root,'Title',filename[:-4])
-    md(root,'Description','Zolee Bambu Lab Waste Collector P0.2 – unsliced original project; generated for P1S 0.4 mm / Generic PETG.')
+    md(root,'Description','Zolee Bambu Lab Waste Collector P0.3 – 120 mm housing, 1.5 mm silicone wiper; unsliced original project; generated for P1S 0.4 mm / Generic PETG.')
     res=e(root,N('resources')); build=e(root,N('build'),**{'{'+PROD+'}UUID':U(filename+'/build')})
     config=ET.Element('config')
     relations=ET.Element('Relationships',{'xmlns':REL})

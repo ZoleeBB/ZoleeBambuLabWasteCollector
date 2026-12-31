@@ -1,4 +1,4 @@
-// Zolee Bambu Lab Waste Collector — original P0 parametric mechanical prototype.
+// Zolee Bambu Lab Waste Collector — P0.3 parametric mechanical prototype.
 // Units mm. x=front→rear, y=printer→outside, z=desk→up.
 // Export using -D 'part="..."'; assembly is a visual reference, not a print.
 part = "assembly";
@@ -6,7 +6,14 @@ $fn=48;
 eps=0.02;
 // Direct user measurement: 360 mm from printer front to chute sidewall ends.
 CHUTE_X=360; CHUTE_GAP=2; SOCKET_X=CHUTE_X+48;
-L=429; W=220; H=150; BODY=CHUTE_X-CHUTE_GAP; SPLIT=205;
+L=429; W=220; H=120; BODY=CHUTE_X-CHUTE_GAP; SPLIT=205;
+ELEC_Z0=37; ELEC_Z1=H-10; GRIP_Z=H-29; FRONT_UI_Z=H-55; DC_Z=H-48;
+WIPER_T=1.5; WIPER_SLOPE=0.22; WIPER_EDGE_X=54.8; WIPER_EDGE_Z=34;
+WIPER_X0=42.7; WIPER_Y0=12; WIPER_W=180; WIPER_CLAMP_TOP=41;
+function wiper_plane(x)=WIPER_EDGE_Z+WIPER_SLOPE*(WIPER_EDGE_X-x);
+function wiper_seat(x)=wiper_plane(max(43,x));
+function wiper_tip_x()=WIPER_EDGE_X+(WIPER_EDGE_Z-TOP)/WIPER_SLOPE;
+WIPER_VERT_T=WIPER_T*sqrt(1+WIPER_SLOPE*WIPER_SLOPE);
 base=2.4; wall=3;
 P=10; N=6; R=P/(2*sin(180/N));
 A=52; B=332; Z=17.5; LINKS=62;
@@ -260,9 +267,9 @@ module frame(){
     box(BODY-wall,69,0,BODY,W,H);
     box(0,194.5,0,BODY,197.5,H);
     // top rim thickens the outside wall internally, not the external size.
-    box(0,3,146,351,5.4,H);
-    box(0,214.6,146,BODY,217,H);
-    box(0,197.5,146,BODY,199.9,H);
+    box(0,3,H-4,351,5.4,H);
+    box(0,214.6,H-4,BODY,217,H);
+    box(0,197.5,H-4,BODY,199.9,H);
     // support ledges for removable upper guide deck
     box(69,3,18.3,318,12,21.2);
     box(69,190,18.3,318,194.5,21.2);
@@ -278,15 +285,18 @@ module frame(){
     box(31,193.1,29,51,194.5,32);
     // Rear guard supports outside the rear roller envelope.
     for(yy=[87,190]) box(350,yy-3,35,BODY,yy+3,39.6);
-    // Lid seating rails; panels sit below outer rim at z150.
-    box(3,5.3,143.5,351,10,147);
-    box(3,189,143.5,BODY-wall,194.5,147);
-    box(3,8,143.5,8,191,147);
-    box(350,69,143.5,BODY-wall,191,147);
+    // Lid seating rails; panels sit flush with the 120 mm outer rim.
+    box(3,5.3,H-6.5,351,10,H-3);
+    box(3,189,H-6.5,BODY-wall,194.5,H-3);
+    box(3,8,H-6.5,8,191,H-3);
+    box(350,69,H-6.5,BODY-wall,191,H-3);
     // Fixed electronic bay cap, keeps cable space separated from waste.
-    box(3,197.5,146,BODY-wall,217,150);
+    box(3,197.5,H-4,BODY-wall,217,H);
+    // Closed-backed grip pockets, 3 mm minimum wall behind 11 mm recess.
+    box(77,3,GRIP_Z-4,143,14,GRIP_Z+21);
+    box(244,206,GRIP_Z-4,310,217,GRIP_Z+21);
     // cover mounting columns inside side bay, away from gear swept volume.
-    for(q=[[4,2.5,81,40.5],[307,2.5,BODY-wall,41],[95,45,205,127]])
+    for(q=[[4,2.5,81,40.5],[307,2.5,BODY-wall,41],[95,ELEC_Z0,205,ELEC_Z1]])
       for(x=[q[0]-2,q[2]-5.5]) box(x,212.7,max(base,q[1]-2),x+(q[0]==4 && x==q[0]-2?6.5:7.5),217.4,q[3]+2);
   }
 }
@@ -305,19 +315,19 @@ module shell_all(){
       }
       for(a=[A,B]) yslot(a,194.5-eps,Z,12.5,3+2*eps,a==B?3:0);
       // removable access covers; cover screw pilot in inside columns.
-      for(q=[[4,2.5,81,40.5],[307,2.5,BODY-wall,41],[95,45,205,127]]){
+      for(q=[[4,2.5,81,40.5],[307,2.5,BODY-wall,41],[95,ELEC_Z0,205,ELEC_Z1]]){
         box(q[0],217-eps,q[1],q[2],220+eps,q[3]);
         for(x=[q[0]+2.7,q[2]-2.7],z=[q[1]+5,q[3]-5]) ycyl(x,212.5,z,2.55,5);
       }
       // hidden carry grips, front & rear. Rear is away from outlet.
-      rounded_window(80,-eps,121,60,17,3.1,5); // printer side; can use after detach
-      rounded_window(247,217-eps,121,60,17,3.1,5);
+      rounded_window(80,-eps,GRIP_Z,60,17,11+eps,5); // blind pocket, closed back
+      rounded_window(247,209,GRIP_Z,60,17,11+eps,5);
       // Front pushbutton / 5mm RGB indicator: interchangeable drill plate.
       // Front bores are x-directed.
-      translate([-eps,95,85]) rotate([0,90,0]) cylinder(d=12.2,h=3+2*eps);
-      translate([-eps,125,85]) rotate([0,90,0]) cylinder(d=5.2,h=3+2*eps);
+      translate([-eps,95,FRONT_UI_Z]) rotate([0,90,0]) cylinder(d=12.2,h=3+2*eps);
+      translate([-eps,125,FRONT_UI_Z]) rotate([0,90,0]) cylinder(d=5.2,h=3+2*eps);
       // DC jack mount rear exterior side, nominal Ø11.0 panel hole (replaceable insert).
-      ycyl(301,216.9,85,11.0,3.2);
+      ycyl(301,216.9,DC_Z,11.0,3.2);
       // mounting pilot holes for deck and inlet, bridge (PETG pilot 2.55).
       for(x=[82,151,232,305],y=[9.5,192.2]) zhole(x,y,18,2.55,5);
       for(q=[[339,5.2],[339,ry(338)+8]]) zhole(q[0],q[1],30,2.55,12);
@@ -331,7 +341,7 @@ module shell_all(){
       // removable skirt fastening from side; predrill if necessary.
       for(x=[70,190,220.5,317]) {ycyl(x,-eps,34.4,2.8,3.1); ycyl(x,194.4,34.4,2.8,3.2);}
       for(yy=[87,190]) zhole(BODY-5,yy,35,2.55,5);
-      for(x=[15,195,215,340],y=[8,191.7]) zhole(x,y,143.5,2.55,4);
+      for(x=[15,195,215,340],y=[8,191.7]) zhole(x,y,H-6.5,2.55,4);
       // Align a joint at x=122; insert pin from exterior, eject via 1.6mm punch.
       ycyl(122,-eps,Z+R,2.6,3.1);
       ycyl(122,194.4,Z+R,6.8,3.2);
@@ -394,24 +404,49 @@ module skirt_print(x0,x1,left=true){
   translate([-x0,left?-3:-190.5,-31.65]) skirt(x0,x1,left);
 }
 
-// --- Front bridge and wiper. Printed hard edge deliberately above TOP;
-// adjustable replaceable 0.5–1 mm compliant film is required at the edge.
+// --- Front bridge and adjustable 1.5mm silicone wiper (not printed).
+// Continuous undersurface at z32: nominal 0.7 mm gap above upper belt.
+// Inclined seat lets the 1.5 mm strip lie naturally, without a sharp fold.
+// Free length approx 12.3 mm, tip tangential to nominal z31.3 deck.
 module bridge(){
   difference(){
-    xzprism([[3,32],[44,32],[54.8,31.95],[54.8,33],[43,36],[3,36]],3,191.5);
+    xzprism([[3,32],[WIPER_EDGE_X,32],[WIPER_EDGE_X,WIPER_EDGE_Z],
+             [43,wiper_plane(43)],[3,wiper_plane(43)]],3,191.5);
     for(q=[[12,9],[44,9],[7,191]]) {
       x=q[0]; y=q[1];
-      zhole(x,y,31.0,3.4,7);
-      translate([x,y,34.2]) cylinder(d1=3.4,d2=6.4,h=2,$fn=32);
+      zhole(x,y,31.0,3.4,8);
+      translate([x,y,wiper_seat(x)-1.9]) cylinder(d1=3.4,d2=6.4,h=2.1,$fn=32);
     }
-    // pilot row for clamp bar, located ahead of bend, arbitrary strip length adjusted.
-    for(y=[18,58,98,138,178]) zhole(48,y,31.7,2.55,4.5);
+    // Five M3 x 8 flush screws; blade slots are cut in silicone, not the clamp.
+    // 2.55 mm pilot through bridge only; screw tip z33, above rigid bottom z32.
+    for(y=[18,58,98,138,178]) zhole(48,y,31.8,2.55,5.2);
   }
 }
-module wiper_clamp(){
+module wiper_clamp_assembly(){
+    xa=43.5; xb=52.5;
     difference(){
-      box(0,0,0,9,180,2.6);
-      for(y=[6,46,86,126,166]) hull() for(dx=[-1.1,1.1]) zhole(4.5+dx,y,-eps,3.4,2.7);
+      xzprism([[xa,wiper_plane(xa)+WIPER_VERT_T],[xb,wiper_plane(xb)+WIPER_VERT_T],
+               [xb,WIPER_CLAMP_TOP],[xa,WIPER_CLAMP_TOP]],WIPER_Y0,WIPER_W);
+      for(y=[18,58,98,138,178]){
+        zhole(48,y,33,3.4,9);
+        translate([48,y,WIPER_CLAMP_TOP-1.6]) cylinder(d1=3.4,d2=6.2,h=1.62,$fn=32);
+      }
+    }
+}
+module wiper_clamp(){
+    // Flat top down, sloped clamping face upward; no support.
+    translate([-43.5,WIPER_Y0+WIPER_W,WIPER_CLAMP_TOP]) rotate([180,0,0]) wiper_clamp_assembly();
+}
+// Preview only: flexible silicone not part of STL/3MF set, nominal unloaded
+// edge tangent to belt. Corner clearance over left/right side skirts.
+module wiper_nominal(){
+    xt=wiper_tip_x();
+    difference(){
+      xzprism([[43,wiper_plane(43)],[xt,wiper_plane(xt)],
+               [xt,wiper_plane(xt)+WIPER_VERT_T],[43,wiper_plane(43)+WIPER_VERT_T]],WIPER_Y0,WIPER_W);
+      box(55,-1,30,xt+1,14.75,40);
+      box(55,190.25,30,xt+1,200,40);
+      for(y=[18,58,98,138,178]) hull() for(dx=[-1.5,1.5]) zhole(48+dx,y,32.8,3.5,6);
     }
 }
 
@@ -439,21 +474,21 @@ module rear_guard_print(){translate([-331.5,-(ry(BODY-wall)+2.5),-31.30]) rear_g
 module lid_front(){
   difference(){
     union(){
-      box(3.2,5.65,147,205,194.2,150);
+      box(3.2,5.65,H-3,204.8,194.2,H);
       // tongue below panel, aligns rear piece; length 10 mm.
-      for(y=[25,80,140]) box(199,y,145.5,215,y+18,147.2);
+      for(y=[25,80,140]) box(199,y,H-4.5,215,y+18,H-2.8);
     }
-    for(x=[15,195],y=[8,191.7]) zhole(x,y,146.8,3.3,3.4);
+    for(x=[15,195],y=[8,191.7]) zhole(x,y,H-3.2,3.3,3.4);
   }
 }
 module lid_rear(){
   difference(){
     union(){
-      box(205,5.65,147,350.8,194.2,150);
-      box(350.6,69.2,147,BODY-wall-0.2,194.2,150);
+      box(205.2,5.65,H-3,350.8,194.2,H);
+      box(350.6,69.2,H-3,BODY-wall-0.2,194.2,H);
     }
-    for(y=[25,80,140]) box(204.9,y-0.25,145,215.3,y+18.25,147.45);
-    for(x=[215,340],y=[8,191.7]) zhole(x,y,146.8,3.3,3.4);
+    for(y=[25,80,140]) box(204.9,y-0.25,H-5,215.3,y+18.25,H-2.55);
+    for(x=[215,340],y=[8,191.7]) zhole(x,y,H-3.2,3.3,3.4);
   }
 }
 
@@ -549,6 +584,7 @@ module assembly(cut=false){
     color("orange") translate([MX,GEARY,Z]) rotate([-90,0,0]) rotate([0,0,180/GEAR_N]) spur_gear(4.15);
     belt();
     color("gray") bridge();
+    color("dimgray") wiper_clamp_assembly(); color("orange") wiper_nominal();
     color("gray") rear_guard();
     for(l=[true,false]) { color("gray") skirt(55,205,l); color("gray") skirt(205.5,332,l); }
     if(!cut){
@@ -556,7 +592,7 @@ module assembly(cut=false){
       color("lightgray") cover(4,2.5,81,40.5);
       color("lightgray") translate([111,222.4,20.5]) rotate([90,0,0]) pin_service_cover();
       color("lightgray") cover(307,2.5,BODY-wall,41);
-      color("lightgray") cover(95,45,205,127,true);
+      color("lightgray") cover(95,ELEC_Z0,205,ELEC_Z1,true);
     }
 }
 
@@ -584,7 +620,7 @@ module moving_envelope(){
 module envelope_interference(){
   intersection(){
     moving_envelope();
-    union(){shell_all(); bridge(); inlet(); rear_guard(); 
+    union(){shell_all(); bridge(); wiper_clamp_assembly(); inlet(); rear_guard(); 
       for(l=[true,false]){skirt(55,205,l); skirt(205.5,332,l);}
     }
   }
@@ -610,7 +646,19 @@ module drive_interference(phase=0){
     translate([GEAR_C,0,0]) rotate([0,0,180/GEAR_N-phase]) spur_gear(4.15);
   }
 }
+// Additional P0.3 checks: hard clamp vs hard bridge and lid/frame seating.
+module clamp_bridge_interference(){intersection(){bridge();wiper_clamp_assembly();}}
+// Lift by 0.02 mm to exclude the intended flat seating contact; any deeper overlap fails.
+module lid_interference(){intersection(){translate([0,0,0.02]) union(){lid_front();lid_rear();}shell_all();}}
+module lid_pair_interference(){intersection(){lid_front();lid_rear();}}
+module panel_interference(){intersection(){cover(95,ELEC_Z0,205,ELEC_Z1,true);shell_all();}}
+module wiper_skirt_interference(){intersection(){wiper_nominal();for(l=[true,false])skirt(55,205,l);}}
 if(part=="test_gear_case") gear_case_interference();
+else if(part=="test_clamp_bridge") clamp_bridge_interference();
+else if(part=="test_lids_shell") lid_interference();
+else if(part=="test_lid_pair") lid_pair_interference();
+else if(part=="test_elec_panel") panel_interference();
+else if(part=="test_wiper_skirt") wiper_skirt_interference();
 else if(part=="test_envelope") envelope_interference();
 else if(part=="test_motor") motor_interference();
 else if(part=="test_hinge") hinge_interference(angle);
@@ -635,14 +683,14 @@ else if(part=="skirt_left_front") skirt_print(55,205,true);
 else if(part=="skirt_left_rear") skirt_print(205.5,332,true);
 else if(part=="skirt_right_front") skirt_print(55,205,false);
 else if(part=="skirt_right_rear") skirt_print(205.5,332,false);
-else if(part=="bridge") translate([-3,-3,-31.95]) bridge();
+else if(part=="bridge") translate([-3,-3,-32]) bridge();
 else if(part=="wiper_clamp") wiper_clamp();
 else if(part=="rear_guard") rear_guard_print();
-else if(part=="lid_front") translate([-3.2,-5.65,-145.5]) lid_front();
-else if(part=="lid_rear") translate([-205,-5.65,-147]) lid_rear();
+else if(part=="lid_front") translate([-3.2,-5.65,-(H-4.5)]) lid_front();
+else if(part=="lid_rear") translate([-205,-5.65,-(H-3)]) lid_rear();
 else if(part=="cover_drive") cover_print(4,2.5,81,40.5);
 else if(part=="cover_idler") cover_print(307,2.5,BODY-wall,41);
-else if(part=="cover_electronics") cover_print(95,45,205,127,true);
+else if(part=="cover_electronics") cover_print(95,ELEC_Z0,205,ELEC_Z1,true);
 else if(part=="pin_service_cover") pin_service_cover();
 else if(part=="front_diverter") translate([3,3,0]) front_diverter();
 else if(part=="pcb_tray") pcb_tray();

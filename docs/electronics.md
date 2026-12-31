@@ -1,6 +1,6 @@
-# Elektronika – E0.2 kapcsolási és szerelési terv a P0.2 mechanikához
+# Elektronika – E0.2 kapcsolási és szerelési terv a P0.3 mechanikához
 
-2026-12-31 · **Prototípus, még nem bemért vagy biztonságminősített készülék.** A felhasználó kérésére a relé, a fedél-/csúszda-mikrokapcsolók és az ezekhez tartozó VM-visszajelző optocsatoló kikerültek. Nincs automatikus hardveres fedéllekapcsolás. A P0.2 mechanika változatlan. Csak 12 V SELV adapterrel, felügyelet mellett próbáld; nincs 230 V a készülékben.
+2026-12-31 · **Prototípus, még nem bemért vagy biztonságminősített készülék.** A felhasználó kérésére a relé, a fedél-/csúszda-mikrokapcsolók és az ezekhez tartozó VM-visszajelző optocsatoló kikerültek. Nincs automatikus hardveres fedéllekapcsolás. A P0.3 mechanika 120 mm magas; az E0.2 kapcsolás változatlan. Csak 12 V SELV adapterrel, felügyelet mellett próbáld; nincs 230 V a készülékben.
 
 ## 1. Kapcsolási rajzok
 
@@ -46,7 +46,7 @@ A GPIO-kiosztás géppel feldolgozható formában: [electronics-pinmap.csv](elec
 - A két kondenzátor, a fuse és a buck tényleges beépítési magasságát, kivezetéseit, vezeték-kihajlását ellenőrizni kell. Ne zsúfold a PETG-fal mellé a meleg alkatrészeket; ha nem fér, külön cserélhető rögzítő szükséges. A teljesítményágak saját vezetékeken, rögzített csatlakozókon menjenek.
 - Javasolt bontható, egyértelműen kulcsolt csatlakozók: J_M motor 2 pólus, J_ENC 4 pólus, J_TX 2 pólus, J_RX 2 pólus, J_LED 4 pólus, J_BTN 2 pólus. A motor és a jelcsatlakozó ne legyen felcserélhető; 12 V és 3,3 V ne használjon azonos kulcsolható párt. Motor és táp legalább 3 A DC névleges csatlakozó, 0,5 mm²; jel 0,14–0,25 mm². Kábelek a szalagtól és fogaskerekektől távol, zsugorcsővel, tehermentesítve rögzítve. Motor/12 V és enkóder/optika külön nyomvonal, GND visszatérés az elosztóponton. Ne használj laza Dupont csatlakozót állandó motoráramra.
 - A retesz elhagyása miatt sem a fedél nyitását, sem a csúszda leválását nem érzékeli a készülék. Az összes mozgó alkatrészhez való hozzáférést fix, szerszámmal eltávolítható burkolattal és megfelelő nyílásgeometriával kell megakadályozni. A meglévő CAD védettségét fizikailag ellenőrizni kell; az elérhető mozgó részeknél a burkolatot módosítani kell. Minden ürítés, leemelés, tisztítás és fedél eltávolítása előtt **húzd ki a DC tápcsatlakozót és USB-t, várd meg a teljes megállást**.
-- A 94 × 67 mm PCB-tartó és a modulok fizikai illesztése még nem igazolt. A rajz nem furatsablon. A 150 mm magas P0.2 3MF továbbra is változatlan.
+- A 94 × 67 mm PCB-tartó és a modulok fizikai illesztése még nem igazolt. A rajz nem furatsablon. A 120 mm magas P0.3 ház szerelőfedelének tartománya z=37–110 mm, a PCB-tartó mérete változatlan.
 
 ## 4. Működés és védelem
 
@@ -60,7 +60,7 @@ A biztosított, polaritásvédett V12_F közvetlenül táplálja a buckot és a 
 
 ## 5. Optika
 
-Az IR LED (940 nm) 220 Ω-ról kiindulva hozzávetőleg 9–10 mA áramú (Vf méréstől függ). A fototranzisztor 940 nm-es, szűrt, a 1,6 mm-es apertúrák árnyékolják a szórt fényt. A teljes keskeny sugár vonala a P0.2 fogadó rámpa alsó síkjához közel fut. Az optika nem lézer és nem minősített biztonsági fényfüggöny.
+Az IR LED (940 nm) 220 Ω-ról kiindulva hozzávetőleg 9–10 mA áramú (Vf méréstől függ). A fototranzisztor 940 nm-es, szűrt, a 1,6 mm-es apertúrák árnyékolják a szórt fényt. A teljes keskeny sugár vonala a P0.3 fogadó rámpa alsó síkjához közel fut. Az optika nem lézer és nem minősített biztonsági fényfüggöny.
 - Sötétben RX_C körülbelül 2,24 V (47 kΩ / 100 kΩ osztó), fény hatására csökken. 1 kΩ soros és 100 nF ADC-szűrés; a sötét oldali RC névlegesen kb. 3,3 ms, ezért a LED állapotváltása után legalább 20 ms várás a kezdeti mérésnél. A 10 kΩ alternatív felhúzó csak akkor, ha a környezeti fény telítést okoz; ekkor az új sötét feszültséget/ADC tartományt ellenőrizd (kb. 3,0 V). A 3V3 és ADC legyen mért; kalibrálj a tényleges tartományban.
 - Adó KI/BE párminták, több különböző fázisú minta, medián/szűrés és hiszterézis. A LED-panelek villogása/pulzusa ellen az ambient/differencia értékeket mérni kell kikapcsolt és bekapcsolt műhelyvilágításban, különböző színű, vékony 5–7 mm-es filament-szőnyeggel. Ha elég nagy elkülönülés nincs, a rámpa/optikai geometria módosítandó; nem emeljük a LED áramát közvetlen GPIO-ról. Bontott adó vagy vevő, fényt átengedő hulladék, csillanás vagy telítés hibát okozhat; az ilyen jelre a firmware nem jelezhet automatikusan szabad utat.
 

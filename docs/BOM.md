@@ -1,5 +1,5 @@
-# Alkatrészlista és bevásárlólista – P0.2
-2026-12-31. A megadott források magyarországi beszállítók; az ár és készlet változhat. A P0.2 CAD-hez (358 mm-es tartálytest, 62 lánctag) és az egyesített 18 tálcás 3MF-hez készült. A mechanikai lista méretezett; az E0.2 [elektronikai kapcsolási terv](electronics.md) alapján ellenőrzött prototípuslista, fizikai bemérés még nincs. Az alábbi árakat 2026-12-31-én kereskedői listázások alapján ellenőriztük; a HESTORE nettó árakat közöl, a becsült összesítés 27% áfát tartalmaz. Ne rendelj nagy mennyiséget és ne nyomtasd ki a teljes készletet, amíg a próbadarab nem illeszkedik. A két fémrúd-típus méretezése a CAD alapján készült; darabolás előtt ellenőrizd a fizikai mintát.
+# Alkatrészlista és bevásárlólista – P0.3
+2026-12-31. A megadott források magyarországi beszállítók; az ár és készlet változhat. A P0.3 CAD-hez (358 mm-es tartálytest, 62 lánctag) és az egyesített 18 tálcás 3MF-hez készült. A mechanikai lista méretezett; az E0.2 [elektronikai kapcsolási terv](electronics.md) alapján ellenőrzött prototípuslista, fizikai bemérés még nincs. Az alábbi árakat 2026-12-31-én kereskedői listázások alapján ellenőriztük; a HESTORE nettó árakat közöl, a becsült összesítés 27% áfát tartalmaz. Ne rendelj nagy mennyiséget és ne nyomtasd ki a teljes készletet, amíg a próbadarab nem illeszkedik. A két fémrúd-típus méretezése a CAD alapján készült; darabolás előtt ellenőrizd a fizikai mintát.
 
 ## 1. Drot Elektro – motor és tengely
 
@@ -21,7 +21,7 @@ A motor és rúd egy rendelésben beszerezhető, mindkettő raktáron volt az el
 | Darab | Alkatrész | Forrás |
 |---:|---|---|
 | 4 (5 ajánlott) | 608-2RS csapágy, 8 × 22 × 7 mm, mindkét oldalon gumitömítés | [Ékszíj.hu CRAFT](https://ekszij.hu/meret/60xx-egysoros-melyhornyu-golyoscsapagy-8x22-craft-csapagy-608-2rs-r-8x22x7-craft) (317,50 Ft/db listázott ár, 5 db = kb. 1 588 Ft) vagy [AXIÁL 608-2RS](https://webshop.axial.hu/axial-shop/sajat-markas-termekek/ister-csapagyak/csapagy-608-2rs.html). |
-| 1 | 200 × 200 × 0,5 mm szilikonlemez (vágott, kb. 185–190 mm széles csík, tényleges hídhoz szabva) | [Szilikonbolt](https://szilikonbolt.hu/id/02412-Szilikon-lemez-200x200x0-5-mm); [1 mm alternatíva](https://szilikonwebaruhaz.hu/id/00297-Szilikon-lemez-200x200x1-mm). 0,5 mm elsődleges (948 Ft listázott bruttó ár). Vékony, cserélhető, ne préselje a szalagot. |
+| 1 | Meglévő 1,5 mm vastag szilikonlemezből kb. 180 × 25 mm-es csík | Saját készlet, nem kell rendelni. [Szabási és beépítési vázlat](wiper-detail.png). Az öt M3×8 süllyesztett fejű rögzítőcsavar a csavarlistában szerepel. |
 
 ## 4. HESTORE – elektronika (E0.2, kapcsolási tervhez ellenőrizve)
 
@@ -65,7 +65,7 @@ A mennyiségek a CAD rögzítési pontjaihoz tartalékot tartalmazó javaslatok.
 | **15** | M3 × 5 hernyócsavar (6 lánckerék, 1 gallér, 2 fogaskerék, 6 tartalék) | [10032540](https://www.hestore.hu/prod_10032540.html). Fogaskerék acélanyájában a CAD alapján várhatóan elég; a Ø4/Ø8 tengelylapoláson fizikai menetfogás és rögzítés próbája szükséges. M3×8 csak tartalék alternatíva, ha az 5 mm tényleg nem elég. |
 | 20 | M3 acél hatlapú anya (hordozók, fogaskerék, motortartó, PCB) | [10023119](https://www.hestore.hu/prod_10023119.html) – DIN934, acél, nem műanyag |
 | 25 | M3 × 6 süllyesztett fejű csavar | [10022754](https://www.hestore.hu/prod_10022754.html), motor, hidak, vezetők, fedél. |
-| 20 | M3 × 8 süllyesztett fejű csavar | [M3×8 DIN965](https://www.hestore.hu/prod_10022755.html) |
+| 20 | M3 × 8 süllyesztett fejű csavar | [M3×8 DIN965](https://www.hestore.hu/prod_10022755.html), ebből 5 db az 1,5 mm-es szilikon szorítólécéhez. |
 | 12 | M3 × 12 süllyesztett fejű csavar | [10022757](https://www.hestore.hu/prod_10022757.html) |
 | 15 | M2,5 × 6 csavar (vezetők, szervizfedél, tartó) | [10028164](https://www.hestore.hu/prod_10028164.html) |
 | 1 | PETG-kompatibilis kétkomponensű ragasztó | Saját készlet vagy barkácsáruház; anyagpróba a tényleges PETG-vel. |
@@ -79,14 +79,14 @@ Nyolc M3 hordozórögzítő, két motorcsavar, két motortartó talpcsavar, nyol
 | Drot Elektro (motor + Ø8 tengelyanyag) | 7 474 |
 | KLS Design (5 × 3 m, 15 m Ø3 köracél) | 4 080, vágás nélkül |
 | Ékszíj.hu (5 db csapágy) | 1 588 |
-| Szilikonbolt (egy lap) | 948 |
+| Szilikonlehúzó | 0 (saját készlet) |
 | HESTORE korábbi összeállítás (a fenti módosítások előtt) | kb. 12–13 ezer |
 | E0.2 módosítások (tápvédelem, ellenállások, gomb és kondenzátorok) | az aktuális kosárból ellenőrizendő |
 | Összesen | a korábbi 26–27 ezer Ft becslés már nem aktuális; E0.2 után újraszámolandó |
 
 A becslés nem rendelési ajánlat; vágási díj, szállítás, egyéb szerelési kellékek, ragasztó, filament és az E0.2 módosítások nincsenek benne. A XIAO és a 12 V / 3 A adapter már rendelkezésre áll. Az optika a jelenlegi CAD-ben 940 nm-es, szűrt, apertúrázott IR fénykapu, nem lézer; a LED világítás és a vékony filamentréteg melletti működését próba igazolja. Ha nem megfelelő, a moduláris rámpát kell módosítani.
 
-A mechanikai próba után a fémcsapok végleges vágása. Az E0.2 bekötési terv kész; a hardver, burkolat, áramkorlát, hőviszonyok és optika még fizikai próbát igényelnek. A P0.2 prototípust kizárólag felügyelet mellett teszteljük.
+A mechanikai próba után a fémcsapok végleges vágása. Az E0.2 bekötési terv kész; a hardver, burkolat, áramkorlát, hőviszonyok és optika még fizikai próbát igényelnek. A P0.3 prototípust kizárólag felügyelet mellett teszteljük.
 
 PETG: ha nincs elegendő készleten, [eSUN PETG-Basic 1 kg, Blacktip](https://www.blacktip.hu/eSun-PETG-Basic-filament-175-mm-1-kg-fekete-in63281) (4 190 Ft/kg listázott ár) vagy [3DJake](https://www.3djake.hu/esun/petg-basic-black-1). A rendelkezésre álló 3 kg tartalékot is magában foglaló javaslat, nem tényleges anyagfogyasztás. A konkrét filamentprofil a gyártói adatlap és a nyomtatási próba szerint állítandó.
 

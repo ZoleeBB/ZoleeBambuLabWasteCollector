@@ -22,3 +22,7 @@ A [check_chute_fit.py](../tests/check_chute_fit.py) az eredeti felhasználói 3M
 Elsőként a [P0_00_Proba_P1S_PETG.3mf](../models/bambu/P0_00_Proba_P1S_PETG.3mf) 2. tálcáján szereplő csatlakozót próbáld; **az előző P0.1 csatlakozó, hátsó héj, hátsó tető, hátsó védőgát és hátsó szervizfedél, valamint a P0 72 tagú szalagja elavult**. Ne módosítsd a meglévő csúszdát, a javított adapternek kell hozzá igazodnia.
 
 A végső vizsgálat géppel ellenőrizhető eredménye: [chute-fit-audit.json](chute-fit-audit.json).
+
+## P0.3 – újraellenőrzés a 120 mm-es házzal
+
+A fogadórész STL-je bitazonos a P0.2-vel; a 358 mm-es héjhossz, a 360 mm-es régi oldalfalpozíció, a 2 mm-es névleges illesztési távolság és a szalag geometriája változatlan. Az új alacsonyabb házzal és tetővel a kilenc fenti névleges metszetvizsgálat ismét sikeres. A fizikai illeszkedés és a szabad kihúzás még próbadarabbal ellenőrzendő.

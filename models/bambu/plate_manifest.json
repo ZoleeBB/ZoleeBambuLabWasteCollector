@@ -30,7 +30,7 @@
     ],
     "total_instances": 20,
     "unique_parts": 10,
-    "bytes": 212677
+    "bytes": 212707
   },
   {
     "file": "P0_01_Tartaly_P1S_PETG.3mf",
@@ -115,7 +115,7 @@
     ],
     "total_instances": 23,
     "unique_parts": 20,
-    "bytes": 331223
+    "bytes": 337516
   },
   {
     "file": "P0_02_Futoszalag_P1S_PETG.3mf",
@@ -208,7 +208,7 @@
     ],
     "total_instances": 139,
     "unique_parts": 9,
-    "bytes": 300056
+    "bytes": 300088
   },
   {
     "file": "P0_03_Opcionalis_terelo_P1S_PETG.3mf",
@@ -225,10 +225,10 @@
     ],
     "total_instances": 1,
     "unique_parts": 1,
-    "bytes": 19976
+    "bytes": 20002
   },
   {
-    "file": "P0_2_Teljes_gyujto_P1S_PETG.3mf",
+    "file": "P0_3_Teljes_gyujto_P1S_PETG.3mf",
     "layer_mm": 0.16,
     "plates": [
       {
@@ -402,6 +402,6 @@
     ],
     "total_instances": 163,
     "unique_parts": 30,
-    "bytes": 625640
+    "bytes": 631960
   }
 ]

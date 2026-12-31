@@ -2,24 +2,25 @@
 
 A Bambu Lab P1S színes nyomtatásakor keletkező filamenthulladékot automatikusan előre szállító, moduláris, 3D nyomtatható gyűjtő. A meglévő csúszda megmarad, a teljes tartály leemelhető. ESP32, enkóderes DC hajtás, MQTT és HTTP API a tervezett vezérléshez.
 
-**P0.2 – javított csúszdaillesztés, ellenőrzött digitális prototípus, fizikai próba még nincs. Ne használd felügyelet nélkül.**
+**P0.3 – 120 mm magas tartály, 1,5 mm-es szilikonlehúzó, ellenőrzött digitális prototípus, fizikai próba még nincs. Ne használd felügyelet nélkül.**
  
 ![P0 méretezési vázlat](docs/assembly-overview.png)
 
 | Tartalom | Link |
 |---|---|
 | P1S próbatálca – ezt nyomtasd először | [P0_00_Proba_P1S_PETG.3mf](models/bambu/P0_00_Proba_P1S_PETG.3mf) |
-| **Teljes P1S készlet egyetlen 3MF-ben – 18 tálca** | [P0_2_Teljes_gyujto_P1S_PETG.3mf](models/bambu/P0_2_Teljes_gyujto_P1S_PETG.3mf) |
+| **Teljes P1S készlet egyetlen 3MF-ben – 18 tálca** | [P0_3_Teljes_gyujto_P1S_PETG.3mf](models/bambu/P0_3_Teljes_gyujto_P1S_PETG.3mf) |
 | Külön részprojektek (opcionális) | [models/bambu/](models/bambu/) |
 | Nyomtatási paraméterek és sorrend | [printing.md](docs/printing.md) |
 | Régi csúszda ütközésellenőrzése | [chute-fit.md](docs/chute-fit.md) |
 | Nyomtatható alkatrészek | [models/](models/) |
 | Szerkeszthető, parametrikus CAD | [collector.scad](cad/collector.scad) |
 | Mechanika és összeállítás, próbaterv | [mechanical-design.md](docs/mechanical-design.md) |
+| Szilikonlehúzó szabási és beépítési vázlat | [wiper-detail.png](docs/wiper-detail.png) |
 | Alkatrészlista, magyar források | [BOM.md](docs/BOM.md) |
 | Digitális mesh audit | [mesh-audit.json](docs/mesh-audit.json) |
 | Elektronikai terv, kapcsolási rajzok, bekötéslista | [electronics.md](docs/electronics.md) |
 | Firmware követelmények | [firmware-spec.md](docs/firmware-spec.md) |
 | Folytatási pont | [development-status.md](docs/development-status.md) |
 
-A névleges 429 × 220 × 150 mm teljes befoglaló méretű készülék eleje a nyomtató elejéhez igazodik; a velünk egyeztetett régi 300 × 65 mm-es kosár méretei alapján készült önálló adapter csatlakozik hozzá. A széles héj 358 mm hosszú (a mért 360 mm határ előtt 2 mm szerelési hézaggal), a meglévő oldalfalak között csak a keskeny adapter nyúlik hátra. A P0.2 változat 62 lánctagot használ; a korábbi P0 fájlokat ne nyomtasd. A meglévő csúszda/kosár modellje és a felhasználó fotói nem részei a repónak. Az első nyomtatás előtt olvasd el a próbamenetet. A 8–10 órás felügyelet nélküli működés cél, nem igazolt teljesítmény.
+A névleges 429 × 220 × 120 mm teljes befoglaló méretű készülék eleje a nyomtató elejéhez igazodik; a velünk egyeztetett régi 300 × 65 mm-es kosár méretei alapján készült önálló adapter csatlakozik hozzá. A széles héj 358 mm hosszú (a mért 360 mm határ előtt 2 mm szerelési hézaggal), a meglévő oldalfalak között csak a keskeny adapter nyúlik hátra. A P0.3 változat 62 lánctagot használ; a korábbi P0–P0.2 fájlokat ne nyomtasd. A meglévő csúszda/kosár modellje és a felhasználó fotói nem részei a repónak. Az első nyomtatás előtt olvasd el a próbamenetet. A 8–10 órás felügyelet nélküli működés cél, nem igazolt teljesítmény.

@@ -1,8 +1,8 @@
-# Bambu Studio projektek – P0.2
+# Bambu Studio projektek – P0.3
 
-P1S, 0,4 mm fúvóka, Textured PEI Plate, egyetlen Generic PETG filament. A fájlok natív Bambu 3MF-projektstruktúrával, tálcákkal és szerkeszthető folyamat-/tárgyszintű paraméterekkel készültek. Nincs bennük kész g-code, nem indítanak nyomtatást. A korábbi P0 és P0.1 változatok helyett a P0.2 geometriát tartalmazzák.
+P1S, 0,4 mm fúvóka, Textured PEI Plate, egyetlen Generic PETG filament. A fájlok natív Bambu 3MF-projektstruktúrával, tálcákkal és szerkeszthető folyamat-/tárgyszintű paraméterekkel készültek. Nincs bennük kész g-code, nem indítanak nyomtatást. A korábbi P0–P0.2 változatok helyett a P0.3 geometriát tartalmazzák.
 
-**Ajánlott teljes projekt: [P0_2_Teljes_gyujto_P1S_PETG.3mf](../models/bambu/P0_2_Teljes_gyujto_P1S_PETG.3mf).** Egyetlen 3MF-ben 18 tálca, 30 különböző alkatrésztípus, összesen 163 nyomtatandó példány (162 szükséges + 1 opcionális terelő). A próbaprojekt többletdarabjait nem duplikálja.
+**Ajánlott teljes projekt: [P0_3_Teljes_gyujto_P1S_PETG.3mf](../models/bambu/P0_3_Teljes_gyujto_P1S_PETG.3mf).** Egyetlen 3MF-ben 18 tálca, 30 különböző alkatrésztípus, összesen 163 nyomtatandó példány (162 szükséges + 1 opcionális terelő). A próbaprojekt többletdarabjait nem duplikálja.
 
 | Tálca az egyesített projektben | Tartalom | Réteg |
 |---|---|---:|
@@ -38,16 +38,16 @@ A próbaalkatrészek később felhasználhatók, ha megfelelően sikerültek; a 
 | Csúszdafogadó | 0,16 mm | 4 | 40% | az illesztőnyelv alja lefelé; 5 mm perem, normál támasz a rámpa alá |
 | Belső szalagtámaszok | 0,20 mm | 4 | 35% | bordák lefelé, 4 mm perem, normál támasz, eltávolítás után simítsd le az alsó ág felőli esetleges sorjákat |
 | Oldalperemek | 0,20 mm | 4 | 100% | széles rögzítő oldalfelület lefelé, hosszanti síkbeli szálirány, 2 mm perem |
-| Elülső gát, szorítóléc, hátsó gát | 0,20 mm | 4 | 60% | stabil nagy felülettel lefelé; hátsó gát dőlésszöge korrigálva, hogy teljes hátoldala feküdjön a tálcán |
+| Elülső gát, szorítóléc, hátsó gát | 0,20 mm | 4 | 60% | elülső híd sík alsó felülettel lefelé, szorítóléc sík külső felülettel lefelé, támasz nélkül; hátsó gát dőlésszöge korrigálva, hogy teljes hátoldala feküdjön a tálcán |
 | Dugó | 0,16 mm | 4 | 100% | peremes vége lefelé, 1,2 mm külső perem |
 
 PETG-beállítás: 255 °C fúvóka, 70 °C Textured PEI, első réteg 0,20 mm, legfeljebb 9 mm³/s térfogatáram; lassított külső fal (35/45 mm/s), első réteg 22 mm/s, híd 25 mm/s. Ezek Generic PETG kiindulási beállítások, **a saját filament adatlapja és a P1S-en bevált profil az elsődleges**. A tényleges filament más, akkor a filamentprofilt módosítsd, ne a tárgyankénti erősségi beállítást. A perem eltávolításakor ne sérüljön a csapfurat vagy a fog.
-A lánctag rugalmas összekötését a fémcsap adja, ezért TPU nem kell. A lehúzóél vásárolt 0,5 mm szilikonlemez, nem nyomtatandó.
+A lánctag rugalmas összekötését a fémcsap adja, ezért TPU nem kell. A lehúzóél a felhasználó meglévő 1,5 mm-es szilikonlemezéből szabható, nem nyomtatandó. A csík és rögzítőrések méreteit a [szabási vázlat](wiper-detail.png) adja. A 16. tálcán lévő elülső hidat és szorítólécet előzetesen próbáld össze a saját szilikonnal.
 
 ## Ellenőrzések és korlátok
 
 A [bambu-project-audit.json](bambu-project-audit.json) a tényleges 3MF ZIP/XML szerkezetet, mesh-eket, összes példányt, réteg/anyag/profil attribútumokat, a P1S 256 × 256 mm tálca határait és a tiltott sarkot, valamint a peremekkel bővített befoglaló téglalapok metszetmentességét ellenőrzi. Az orientáció után minden alkatrész stabil érintkező felülettel fekszik a tálcán (a rámpa támaszra szorul). A támaszok tényleges alakja és anyagigénye csak Bambu Studio szeleteléskor látszik; az ellenőrzés nem helyettesíti a programban való megnyitást vagy a szeletelést. A munkakörnyezetben Bambu Studio futtatható program nem áll rendelkezésre; a projektfájlok a felhasználó korábban csatolt P1S projekt technikai konfigurációjára és a Bambu Studio megnyitási formátumára épülnek.
 
-A nyomtatás indítása előtt a Bambu Studio szeletelő előnézetében ellenőrizd a támaszokat, az első réteget, a fogaskerekek/nyelv méreteit, a tálca típusát, és az AMS-ben a tényleges PETG-t. Különösen a hosszú héjak belső ledge-jeit és a 19,5 mm-es elektronikai rekesz áthidalását: ott ne maradjon eltávolíthatatlan támasz. A 3MF-ek nem hardveres teszt eredményei.
+A nyomtatás indítása előtt a Bambu Studio szeletelő előnézetében ellenőrizd a támaszokat, az első réteget, a fogaskerekek/nyelv méreteit, a tálca típusát, és az AMS-ben a tényleges PETG-t. Különösen a hosszú héjak belső vezetőléceit, vak fogózsebeinek tetejét és a 19,5 mm-es elektronikai rekesz áthidalását: ott ne maradjon eltávolíthatatlan támasz. A 3MF-ek nem hardveres teszt eredményei.
 
 Újragenerálás: `python3 tools/make_bambu_projects.py` (csak az egyesített projekt: `python3 tools/make_bambu_projects.py --combined-only`), majd `python3 tests/check_bambu_projects.py`. A `tools/p1s_petg_base.json` a korábban csatolt P1S projekt technikai nyomtató-/PETG-konfigurációjából származó, egyetlen filamentre leegyszerűsített beállítás; a csúszda geometriája, képei, licencadatai, felhasználónév és hálózati hozzáférési adatok nem részei a projektnek.

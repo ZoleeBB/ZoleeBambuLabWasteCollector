@@ -163,14 +163,14 @@
   },
   {
     "part": "shell_front",
-    "faces": 7764,
+    "faces": 7776,
     "extent_mm": [
       215.0,
       220.0,
-      150.0
+      120.0
     ],
     "min_z_mm": 0.0,
-    "volume_cm3": 484.163,
+    "volume_cm3": 422.456,
     "components": 1,
     "nonmanifold_edges": 0,
     "inconsistent_edges": 0,
@@ -181,14 +181,14 @@
   },
   {
     "part": "shell_rear",
-    "faces": 5856,
+    "faces": 5868,
     "extent_mm": [
       153.0,
       220.0,
-      150.0
+      120.0
     ],
     "min_z_mm": 0.0,
-    "volume_cm3": 364.372,
+    "volume_cm3": 320.728,
     "components": 1,
     "nonmanifold_edges": 0,
     "inconsistent_edges": 0,
@@ -325,37 +325,37 @@
   },
   {
     "part": "bridge",
-    "faces": 1464,
+    "faces": 1488,
     "extent_mm": [
       51.8,
       191.5,
-      4.05
+      4.596
     ],
-    "min_z_mm": -0.0,
-    "volume_cm3": 36.121,
+    "min_z_mm": 0.0,
+    "volume_cm3": 42.396,
     "components": 1,
     "nonmanifold_edges": 0,
     "inconsistent_edges": 0,
     "degenerate_faces": 0,
-    "min_face_area_mm2": 0.010040897217550082,
+    "min_face_area_mm2": 0.00015586988781467312,
     "pass_mesh": true,
     "qty": 1
   },
   {
     "part": "wiper_clamp",
-    "faces": 712,
+    "faces": 1312,
     "extent_mm": [
       9.0,
       180.0,
-      2.6
+      4.958
     ],
     "min_z_mm": 0.0,
-    "volume_cm3": 3.997,
+    "volume_cm3": 6.175,
     "components": 1,
     "nonmanifold_edges": 0,
     "inconsistent_edges": 0,
     "degenerate_faces": 0,
-    "min_face_area_mm2": 0.1839118164393767,
+    "min_face_area_mm2": 0.0016874844586709514,
     "pass_mesh": true,
     "qty": 1
   },
@@ -418,16 +418,16 @@
     "faces": 1992,
     "extent_mm": [
       109.5,
-      81.5,
+      72.5,
       3.0
     ],
     "min_z_mm": 0.0,
-    "volume_cm3": 26.267,
+    "volume_cm3": 23.31,
     "components": 1,
     "nonmanifold_edges": 0,
     "inconsistent_edges": 0,
     "degenerate_faces": 0,
-    "min_face_area_mm2": 0.028847089077316923,
+    "min_face_area_mm2": 0.04866909980773926,
     "pass_mesh": true,
     "qty": 1
   },
@@ -476,12 +476,12 @@
       4.5
     ],
     "min_z_mm": 0.0,
-    "volume_cm3": 115.45,
+    "volume_cm3": 115.339,
     "components": 1,
     "nonmanifold_edges": 0,
     "inconsistent_edges": 0,
     "degenerate_faces": 0,
-    "min_face_area_mm2": 0.14018765452783555,
+    "min_face_area_mm2": 0.12494130514096469,
     "pass_mesh": true,
     "qty": 1
   },
@@ -489,17 +489,17 @@
     "part": "lid_rear",
     "faces": 596,
     "extent_mm": [
-      149.8,
+      149.6,
       188.55,
       3.0
     ],
     "min_z_mm": 0.0,
-    "volume_cm3": 83.613,
+    "volume_cm3": 83.504,
     "components": 1,
     "nonmanifold_edges": 0,
     "inconsistent_edges": 0,
     "degenerate_faces": 0,
-    "min_face_area_mm2": 0.1401854447394726,
+    "min_face_area_mm2": 0.12493887724849628,
     "pass_mesh": true,
     "qty": 1
   },
