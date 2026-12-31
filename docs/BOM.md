@@ -1,5 +1,5 @@
 # Alkatrészlista és bevásárlólista – P0.2
-2026-12-31. A megadott források magyarországi beszállítók; az ár és készlet változhat. A P0.2 CAD-hez (358 mm-es tartálytest, 62 lánctag) és az egyesített 18 tálcás 3MF-hez készült. A mechanikai lista méretezett; az E0.1 [elektronikai kapcsolási terv](electronics.md) alapján ellenőrzött prototípuslista, fizikai bemérés még nincs. Az alábbi árakat 2026-12-31-én kereskedői listázások alapján ellenőriztük; a HESTORE nettó árakat közöl, a becsült összesítés 27% áfát tartalmaz. Ne rendelj nagy mennyiséget és ne nyomtasd ki a teljes készletet, amíg a próbadarab nem illeszkedik. A két fémrúd-típus méretezése a CAD alapján készült; darabolás előtt ellenőrizd a fizikai mintát.
+2026-12-31. A megadott források magyarországi beszállítók; az ár és készlet változhat. A P0.2 CAD-hez (358 mm-es tartálytest, 62 lánctag) és az egyesített 18 tálcás 3MF-hez készült. A mechanikai lista méretezett; az E0.2 [elektronikai kapcsolási terv](electronics.md) alapján ellenőrzött prototípuslista, fizikai bemérés még nincs. Az alábbi árakat 2026-12-31-én kereskedői listázások alapján ellenőriztük; a HESTORE nettó árakat közöl, a becsült összesítés 27% áfát tartalmaz. Ne rendelj nagy mennyiséget és ne nyomtasd ki a teljes készletet, amíg a próbadarab nem illeszkedik. A két fémrúd-típus méretezése a CAD alapján készült; darabolás előtt ellenőrizd a fizikai mintát.
 
 ## 1. Drot Elektro – motor és tengely
 
@@ -23,7 +23,7 @@ A motor és rúd egy rendelésben beszerezhető, mindkettő raktáron volt az el
 | 4 (5 ajánlott) | 608-2RS csapágy, 8 × 22 × 7 mm, mindkét oldalon gumitömítés | [Ékszíj.hu CRAFT](https://ekszij.hu/meret/60xx-egysoros-melyhornyu-golyoscsapagy-8x22-craft-csapagy-608-2rs-r-8x22x7-craft) (317,50 Ft/db listázott ár, 5 db = kb. 1 588 Ft) vagy [AXIÁL 608-2RS](https://webshop.axial.hu/axial-shop/sajat-markas-termekek/ister-csapagyak/csapagy-608-2rs.html). |
 | 1 | 200 × 200 × 0,5 mm szilikonlemez (vágott, kb. 185–190 mm széles csík, tényleges hídhoz szabva) | [Szilikonbolt](https://szilikonbolt.hu/id/02412-Szilikon-lemez-200x200x0-5-mm); [1 mm alternatíva](https://szilikonwebaruhaz.hu/id/00297-Szilikon-lemez-200x200x1-mm). 0,5 mm elsődleges (948 Ft listázott bruttó ár). Vékony, cserélhető, ne préselje a szalagot. |
 
-## 4. HESTORE – elektronika (E0.1, kapcsolási tervhez ellenőrizve)
+## 4. HESTORE – elektronika (E0.2, kapcsolási tervhez ellenőrizve)
 
 | Darab | Alkatrész | Közvetlen link / megjegyzés |
 |---:|---|---|
@@ -40,15 +40,11 @@ A motor és rúd egy rendelésben beszerezhető, mindkettő raktáron volt az el
 | 10 | 10 kΩ ellenállás (5 használatban: R3, R10–R13) | [10020541](https://www.hestore.hu/prod_10020541.html), optikai jel és állapotlogika próba. |
 | 10 | 47 kΩ ellenállás (R5) | [10020556](https://www.hestore.hu/prod_10020556.html), RX fototranzisztor felhúzó, 10 kΩ alternatíva a beméréshez. |
 | 1 | 5 mm RGB LED, közös katód | [10020307](https://www.hestore.hu/prod_10020307.html), soros ellenállás színenként. |
-| 1 | ONPOW OP12V-12M, 12 mm NO gomb (S8 ARM) | [10037302](https://www.hestore.hu/prod_10037302.html), 2 A / 36 V DC ellenállásos terhelésre; a korábbi csak AC-re listázott gomb helyett. A beépítés mélysége bemérendő. |
-| 2 + 1 tartalék | 1N5819 Schottky dióda (D2, D3, 1 A / 40 V) | [10022245](https://www.hestore.hu/prod_10022245.html), K1 tekercs és külső 5 V út. |
+| 1 | ONPOW OP12V-12M, 12 mm NO gomb (S1 kézi vezérlés) | [10037302](https://www.hestore.hu/prod_10037302.html), DC-re is listázott, kisáramú GPIO-jelként; kontaktus bemérendő. A beépítés mélysége bemérendő. |
+| 1 + 1 tartalék | 1N5819 Schottky dióda (D3, 1 A / 40 V) | [10022245](https://www.hestore.hu/prod_10022245.html), külső 5 V út. |
 | 1 + 1 tartalék | SB560 5 A / 60 V Schottky (D1) | [10022232](https://www.hestore.hu/prod_10022232.html), fordított polaritás ellen, THT; hűtés bemérendő. |
-| 2 + 1 tartalék | P6SMBJ15A egyirányú TVS (TVS1/2), 15 V stand-off | [10046889](https://www.hestore.hu/prod_10046889.html), SMB SMD; rövid, erős rézpadra forrasztva, szükség esetén SMB hordozó. Nem folyamatos túlfeszültségvédelem. |
-| 1 | Finder 40.52.9.012.0000, K1 monostabil DPDT 12 V DC | [10046841](https://www.hestore.hu/prod_10046841.html), 8 A / 30 V DC rezisztív; a kapcsolási csúcs mérendő. Nem bistabil típus! |
-| 7 + 1 tartalék | Omron D2F-L-A SPDT karos mikrokapcsoló, S1–S7 | [10032986](https://www.hestore.hu/prod_10032986.html), 2 A / 30 V DC rezisztív; csak a kb. 55 mA relétekercshez. Hat fedél + illesztés, tartók még tervezendők. |
-| 1 + 1 tartalék | LTV817/PC817 DIP4 optocsatoló (U4) | [10026029](https://www.hestore.hu/prod_10026029.html), VM tápjel visszajelzése. |
+| 1 + 1 tartalék | P6SMBJ15A egyirányú TVS (TVS1), 15 V stand-off | [10046889](https://www.hestore.hu/prod_10046889.html), SMB SMD; rövid, erős rézpadra forrasztva, szükség esetén SMB hordozó. Nem folyamatos túlfeszültségvédelem. |
 | 10 | 1 kΩ / 0,6 W ellenállás (R1, R6–R9, R15) | [10020517](https://www.hestore.hu/prod_10020517.html), motorág kisütő és jelsoros; 6 felhasznált. |
-| 3 | 2,2 kΩ / 0,6 W ellenállás (R2) | [10020525](https://www.hestore.hu/prod_10020525.html), optocsatoló. |
 | 3 | 100 kΩ / 0,6 W ellenállás (R14) | [10020564](https://www.hestore.hu/prod_10020564.html), ADC osztó. |
 | 1 | 32 V késes autóbiztosíték tartó, NYÁK | [10023840](https://www.hestore.hu/prod_10023840.html), megfelelő próba-/táppanelre mechanikailag rögzítve. |
 | 2+2 | 2 A és 3 A 32 V normál késes autó biztosíték | [2 A](https://www.hestore.hu/prod_10040279.html), [3 A](https://www.hestore.hu/prod_10040280.html); végleges érték terhelt motoráram, vezeték, adapter, driver és indítóáram alapján. |
@@ -58,7 +54,7 @@ A motor és rúd egy rendelésben beszerezhető, mindkettő raktáron volt az el
 | 2 (ha nincs) | 70 × 50 mm FR4 univerzális próbapanel | [10036769](https://www.hestore.hu/prod_10036769.html), jel- és táprész külön; egyik a 94 × 67 mm tartóra, további elhelyezés bemérendő. |
 | szükség szerint | 0,14–0,25 mm² jelvezeték, zsugorcső, megfelelő csatlakozók, távtartók és kábelrögzítők | [HESTORE](https://www.hestore.hu/) – meglévő készlet használható, pontos darabszám a huzalozási terv szerint. |
 
-Az első, mechanikától elválasztott asztali beméréshez motor, driver, áramkorlátozott táp és optikai kapu szükséges. A teljes összeépítéshez a retesz és a tápvédelem is szükséges. A kapcsolási tervben a retesz és a tápvédelem szerepel; a motor áramkorlátozása, biztosíték, csatlakozók, kapcsolók mechanikai beépítése, hőmérséklet és leállási idő a fizikai próba során kötelezően ellenőrzendő. A mechanikai burkolat önmagában nem biztonsági retesz.
+Az első, mechanikától elválasztott asztali beméréshez motor, driver, áramkorlátozott táp és optikai kapu szükséges. A felhasználó kérésére nincs relé, mikrokapcsoló vagy külön VM-visszajelző optocsatoló. Az áramkorlát, biztosíték, csatlakozók, burkolat, hőmérséklet és leállási idő fizikai ellenőrzése szükséges. Nincs automatikus fedéllekapcsolás; nyitás és ürítés előtt a DC és USB csatlakozót ki kell húzni.
 
 ## 5. HESTORE / saját készlet – kötőelemek
 
@@ -85,12 +81,12 @@ Nyolc M3 hordozórögzítő, két motorcsavar, két motortartó talpcsavar, nyol
 | Ékszíj.hu (5 db csapágy) | 1 588 |
 | Szilikonbolt (egy lap) | 948 |
 | HESTORE korábbi összeállítás (a fenti módosítások előtt) | kb. 12–13 ezer |
-| E0.1 többlet (relé, 8 mikrokapcsoló, tápvédelem, optó, gomb, kis alkatrészek) | az aktuális kosárból ellenőrizendő |
-| Összesen | a korábbi 26–27 ezer Ft becslés már nem aktuális; E0.1 után újraszámolandó |
+| E0.2 módosítások (tápvédelem, ellenállások, gomb és kondenzátorok) | az aktuális kosárból ellenőrizendő |
+| Összesen | a korábbi 26–27 ezer Ft becslés már nem aktuális; E0.2 után újraszámolandó |
 
-A becslés nem rendelési ajánlat; vágási díj, szállítás, egyéb szerelési kellékek, ragasztó, filament és az E0.1 többlet nincsenek benne. A XIAO és a 12 V / 3 A adapter már rendelkezésre áll. Az optika a jelenlegi CAD-ben 940 nm-es, szűrt, apertúrázott IR fénykapu, nem lézer; a LED világítás és a vékony filamentréteg melletti működését próba igazolja. Ha nem megfelelő, a moduláris rámpát kell módosítani.
+A becslés nem rendelési ajánlat; vágási díj, szállítás, egyéb szerelési kellékek, ragasztó, filament és az E0.2 módosítások nincsenek benne. A XIAO és a 12 V / 3 A adapter már rendelkezésre áll. Az optika a jelenlegi CAD-ben 940 nm-es, szűrt, apertúrázott IR fénykapu, nem lézer; a LED világítás és a vékony filamentréteg melletti működését próba igazolja. Ha nem megfelelő, a moduláris rámpát kell módosítani.
 
-A mechanikai próba után a fémcsapok végleges vágása. Az E0.1 bekötési terv kész; a hardver, kapcsolótartók, áramkorlát, hőviszonyok és optika még fizikai próbát igényelnek. A P0.2 prototípust kizárólag felügyelet mellett teszteljük.
+A mechanikai próba után a fémcsapok végleges vágása. Az E0.2 bekötési terv kész; a hardver, burkolat, áramkorlát, hőviszonyok és optika még fizikai próbát igényelnek. A P0.2 prototípust kizárólag felügyelet mellett teszteljük.
 
 PETG: ha nincs elegendő készleten, [eSUN PETG-Basic 1 kg, Blacktip](https://www.blacktip.hu/eSun-PETG-Basic-filament-175-mm-1-kg-fekete-in63281) (4 190 Ft/kg listázott ár) vagy [3DJake](https://www.3djake.hu/esun/petg-basic-black-1). A rendelkezésre álló 3 kg tartalékot is magában foglaló javaslat, nem tényleges anyagfogyasztás. A konkrét filamentprofil a gyártói adatlap és a nyomtatási próba szerint állítandó.
 

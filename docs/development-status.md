@@ -10,9 +10,9 @@
 - [x] Alkatrészlista és próba/összeszerelési útmutató.
 - [ ] Fizikai próba: csúszda illesztőnyelv és rámpa, csap/dugó/3 lánctag, csapágy, motortartó.
 - [ ] Próbák alapján CAD revízió; csak utána a teljes méretű nyomtatás és összeszerelés.
-- [x] E0.1 elektronikai BOM-ellenőrzés, bekötéslista, három rajz és ESP32 lábkiosztás.
-- [ ] Motor- és optikai mérés, áramkorlát, tápvédelem, rögzítés, fedélbiztonsági megoldás fizikai illesztése (a P0.2 3MF-ben a kapcsolótartók még nincsenek).
+- [x] E0.2 egyszerűsített, relé és mikrokapcsolók nélküli elektronikai BOM-ellenőrzés, bekötéslista, három rajz és ESP32 lábkiosztás.
+- [ ] Motor- és optikai mérés, áramkorlát, tápvédelem, rögzítés, fix védőburkolatok fizikai hozzáférés-ellenőrzése (nincs fedélretesz).
 - [ ] Firmware (MQTT + HTTP, Loxone-közvetlen kapcsolat nélkül), teszt és végleges BOM.
 - [ ] Üres és terhelt, felügyelt hosszú futásteszt, elakadási tesztek.
 
-A P0 digitális prototípus. Nem minősített, a valós működés és a 8–10 órás megbízhatóság még nem igazolt. Az első lépés a próbatálca, nem a teljes nyomtatás. A következő fejlesztési pontot ez a dokumentum rögzíti.
+A mechanika jelenleg 150 mm magas; 120 mm javasolt alternatíva, felhasználói döntésig a CAD és 3MF változatlan. A P0 digitális prototípus. Nem minősített, a valós működés és a 8–10 órás megbízhatóság még nem igazolt. Az első lépés a próbatálca, nem a teljes nyomtatás. A következő fejlesztési pontot ez a dokumentum rögzíti.

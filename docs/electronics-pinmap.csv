@@ -4,7 +4,7 @@ D1,2,IR_TX,output,LOW
 D2,3,NC,unused,high-impedance
 D3,4,ENC_A,input,external_pullup
 D4,5,ENC_B,input,external_pullup
-D5,6,VM_PRESENT_N,input,external_pullup
+D5,6,BUTTON_N,input,external_pullup
 D6,43,RGB_R,output,LOW
 D7,44,RGB_G,output,LOW
 D8,7,MOTOR_IN1,output,LOW
