@@ -14,7 +14,7 @@ A motor és rúd egy rendelésben beszerezhető. A kutatáskor feltüntetett bru
 
 | Darab | Alkatrész | Forrás / megjegyzés |
 |---:|---|---|
-| 72 + 8 tartalék | Ø3 × 177,5 mm rozsdamentes, egyenes húzott köracél csap, 1.4301 | [KLS Design, Ø3 mm × 3 folyóméter](https://www.klsdesign.hu/termek/rozsdamentes-koracel-3-mm-1-4301-huzott-3-fm/). 72 csap nettó hossza 12,78 m, 80 csap 14,20 m; 5 × 3 m rúd, normál kis vágási veszteséggel. Ajánlott pontos egyenesre darabolva árajánlatot kérni, szállítás/átvétel miatt. Próba céljára először két-három darab elég. |
+| 62 + 8 tartalék | Ø3 × 177,5 mm rozsdamentes, egyenes húzott köracél csap, 1.4301 | [KLS Design, Ø3 mm × 3 folyóméter](https://www.klsdesign.hu/termek/rozsdamentes-koracel-3-mm-1-4301-huzott-3-fm/). 62 csap nettó hossza 11,005 m, 70 csap 12,425 m. Négy 3 m-es rúd kb. 64 csapra elég (2 tartalék); 5 × 3 m rúd szükséges, ha 8 tartalék csapot is szeretnél. Ajánlott pontos egyenesre darabolva árajánlatot kérni, szállítás/átvétel miatt. Próba céljára először két-három darab elég. |
 
 ## 3. Csapágy és rugalmas lehúzó
 
@@ -71,8 +71,8 @@ Nyolc M3 hordozórögzítő, két motorcsavar, két motortartó talpcsavar, nyol
 
 | STL | db | Funkció |
 |---|---:|---|
-| link | 72 | 180 mm széles lánctag |
-| pin_cap | 72 + tartalék | fémcsap záródugó |
+| link | 62 | 180 mm széles lánctag |
+| pin_cap | 62 + tartalék | fémcsap záródugó |
 | sprocket | 6 | 3-3 szinkron lánckerék |
 | gear_motor / gear_axle | 1+1 | hajtás |
 | shaft_collar | 1 | hátsó tengely gallér |

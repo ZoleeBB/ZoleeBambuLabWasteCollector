@@ -1,0 +1,78 @@
+{
+  "reference_bounds_mm": [
+    [
+      361.5,
+      -159.300002,
+      0.0
+    ],
+    [
+      432.5,
+      67.500002,
+      197.0
+    ]
+  ],
+  "socket_center_mm": [
+    409.5,
+    32.5
+  ],
+  "body_rear_mm": 360,
+  "chute_first_x_mm": 361.5,
+  "cases": [
+    {
+      "test": "assembled_fit",
+      "empty_intersection": true,
+      "result": "PASS",
+      "detail": "Current top level object is empty."
+    },
+    {
+      "test": "inlet_lift_0_pull_0",
+      "empty_intersection": true,
+      "result": "PASS",
+      "detail": "Current top level object is empty."
+    },
+    {
+      "test": "inlet_lift_5_pull_0",
+      "empty_intersection": true,
+      "result": "PASS",
+      "detail": "Current top level object is empty."
+    },
+    {
+      "test": "inlet_lift_15_pull_0",
+      "empty_intersection": true,
+      "result": "PASS",
+      "detail": "Current top level object is empty."
+    },
+    {
+      "test": "inlet_lift_30_pull_0",
+      "empty_intersection": true,
+      "result": "PASS",
+      "detail": "Current top level object is empty."
+    },
+    {
+      "test": "inlet_lift_40_pull_0",
+      "empty_intersection": true,
+      "result": "PASS",
+      "detail": "Current top level object is empty."
+    },
+    {
+      "test": "inlet_lift_40_pull_20",
+      "empty_intersection": true,
+      "result": "PASS",
+      "detail": "Current top level object is empty."
+    },
+    {
+      "test": "inlet_lift_40_pull_50",
+      "empty_intersection": true,
+      "result": "PASS",
+      "detail": "Current top level object is empty."
+    },
+    {
+      "test": "inlet_lift_40_pull_100",
+      "empty_intersection": true,
+      "result": "PASS",
+      "detail": "Current top level object is empty."
+    }
+  ],
+  "pass": true,
+  "limitations": "Nominal mesh alignment and sampled movements. No physical tolerance, airflow/waste or actual fit guarantee."
+}

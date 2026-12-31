@@ -15,7 +15,7 @@
     "degenerate_faces": 0,
     "min_face_area_mm2": 0.02685127792828723,
     "pass_mesh": true,
-    "qty": 72
+    "qty": 62
   },
   {
     "part": "sprocket",
@@ -51,7 +51,7 @@
     "degenerate_faces": 0,
     "min_face_area_mm2": 0.002883990912266654,
     "pass_mesh": true,
-    "qty": 72
+    "qty": 62
   },
   {
     "part": "shaft_collar",
@@ -145,19 +145,19 @@
   },
   {
     "part": "inlet",
-    "faces": 2102,
+    "faces": 2246,
     "extent_mm": [
-      48.0,
-      80.984,
-      49.246
+      96.5,
+      80.344,
+      64.346
     ],
     "min_z_mm": -0.0,
-    "volume_cm3": 26.403,
+    "volume_cm3": 43.684,
     "components": 1,
     "nonmanifold_edges": 0,
     "inconsistent_edges": 0,
     "degenerate_faces": 0,
-    "min_face_area_mm2": 2.2146966307755998e-05,
+    "min_face_area_mm2": 1.5546533745691704e-05,
     "pass_mesh": true,
     "qty": 1
   },
@@ -183,17 +183,17 @@
     "part": "shell_rear",
     "faces": 5856,
     "extent_mm": [
-      205.0,
+      155.0,
       220.0,
       150.0
     ],
     "min_z_mm": 0.0,
-    "volume_cm3": 469.271,
+    "volume_cm3": 366.994,
     "components": 1,
     "nonmanifold_edges": 0,
     "inconsistent_edges": 0,
     "degenerate_faces": 0,
-    "min_face_area_mm2": 0.00013427052181214094,
+    "min_face_area_mm2": 2.0276274881325662e-08,
     "pass_mesh": true,
     "qty": 1
   },
@@ -235,19 +235,19 @@
   },
   {
     "part": "deck_rear",
-    "faces": 1196,
+    "faces": 1164,
     "extent_mm": [
-      148.5,
+      98.5,
       187.5,
       9.1
     ],
     "min_z_mm": 0.0,
-    "volume_cm3": 97.643,
+    "volume_cm3": 63.919,
     "components": 1,
     "nonmanifold_edges": 0,
     "inconsistent_edges": 0,
     "degenerate_faces": 0,
-    "min_face_area_mm2": 1.4826655387878418e-06,
+    "min_face_area_mm2": 1.5166006051003933e-06,
     "pass_mesh": true,
     "qty": 1
   },
@@ -273,12 +273,12 @@
     "part": "skirt_left_rear",
     "faces": 396,
     "extent_mm": [
-      176.5,
+      126.5,
       11.5,
       12.0
     ],
     "min_z_mm": -0.0,
-    "volume_cm3": 12.364,
+    "volume_cm3": 8.847,
     "components": 1,
     "nonmanifold_edges": 0,
     "inconsistent_edges": 0,
@@ -309,12 +309,12 @@
     "part": "skirt_right_rear",
     "faces": 404,
     "extent_mm": [
-      176.5,
+      126.5,
       4.0,
       12.0
     ],
     "min_z_mm": -0.0,
-    "volume_cm3": 5.604,
+    "volume_cm3": 4.009,
     "components": 1,
     "nonmanifold_edges": 0,
     "inconsistent_edges": 0,
@@ -361,19 +361,19 @@
   },
   {
     "part": "rear_guard",
-    "faces": 382,
+    "faces": 400,
     "extent_mm": [
       25.52,
-      125.906,
+      128.533,
       10.467
     ],
     "min_z_mm": 0.0333,
-    "volume_cm3": 7.067,
+    "volume_cm3": 6.973,
     "components": 1,
     "nonmanifold_edges": 0,
     "inconsistent_edges": 0,
     "degenerate_faces": 0,
-    "min_face_area_mm2": 0.00020716403014375828,
+    "min_face_area_mm2": 0.0006104993143913321,
     "pass_mesh": true,
     "qty": 1
   },
@@ -489,12 +489,12 @@
     "part": "lid_rear",
     "faces": 596,
     "extent_mm": [
-      201.8,
+      151.8,
       188.55,
       3.0
     ],
     "min_z_mm": 0.0,
-    "volume_cm3": 112.645,
+    "volume_cm3": 84.363,
     "components": 1,
     "nonmanifold_edges": 0,
     "inconsistent_edges": 0,

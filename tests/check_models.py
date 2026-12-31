@@ -7,7 +7,7 @@ from collections import Counter
 import numpy as np
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 PARTS={
- "link":72,"sprocket":6,"pin_cap":72,"shaft_collar":1,"gear_motor":1,"gear_axle":1,
+ "link":62,"sprocket":6,"pin_cap":62,"shaft_collar":1,"gear_motor":1,"gear_axle":1,
  "bearing_carrier":4,"motor_mount":1,"inlet":1,"shell_front":1,"shell_rear":1,"splice_key":4,
  "deck_front":1,"deck_rear":1,"skirt_left_front":1,"skirt_left_rear":1,
  "skirt_right_front":1,"skirt_right_rear":1,"bridge":1,"wiper_clamp":1,"rear_guard":1,
