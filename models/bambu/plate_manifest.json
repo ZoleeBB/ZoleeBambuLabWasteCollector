@@ -1,0 +1,210 @@
+[
+  {
+    "file": "P0_00_Proba_P1S_PETG.3mf",
+    "layer_mm": 0.16,
+    "plates": [
+      {
+        "name": "Próba 1 – szalag és hajtás",
+        "objects": 18,
+        "parts": {
+          "link": 3,
+          "sprocket": 2,
+          "gear_motor": 1,
+          "gear_axle": 1,
+          "bearing_carrier": 1,
+          "shaft_collar": 1,
+          "xiao_holder": 1,
+          "pin_cap": 8
+        }
+      },
+      {
+        "name": "Próba 2 – csúszda és motortartó",
+        "objects": 2,
+        "parts": {
+          "inlet": 1,
+          "motor_mount": 1
+        }
+      }
+    ],
+    "total_instances": 20,
+    "unique_parts": 10,
+    "bytes": 213126
+  },
+  {
+    "file": "P0_01_Tartaly_P1S_PETG.3mf",
+    "layer_mm": 0.2,
+    "plates": [
+      {
+        "name": "01 – Első tartályhéj",
+        "objects": 1,
+        "parts": {
+          "shell_front": 1
+        }
+      },
+      {
+        "name": "02 – Hátsó tartályhéj",
+        "objects": 1,
+        "parts": {
+          "shell_rear": 1
+        }
+      },
+      {
+        "name": "03 – Első tető és 4 illesztőkulcs",
+        "objects": 5,
+        "parts": {
+          "lid_front": 1,
+          "splice_key": 4
+        }
+      },
+      {
+        "name": "04 – Hátsó tető",
+        "objects": 1,
+        "parts": {
+          "lid_rear": 1
+        }
+      },
+      {
+        "name": "05 – Első belső szalagtámasz",
+        "objects": 1,
+        "parts": {
+          "deck_front": 1
+        }
+      },
+      {
+        "name": "06 – Hátsó belső szalagtámasz",
+        "objects": 1,
+        "parts": {
+          "deck_rear": 1
+        }
+      },
+      {
+        "name": "07 – Elülső gát, oldalperemek és hátsó gát",
+        "objects": 7,
+        "parts": {
+          "skirt_left_front": 1,
+          "skirt_left_rear": 1,
+          "skirt_right_front": 1,
+          "skirt_right_rear": 1,
+          "bridge": 1,
+          "wiper_clamp": 1,
+          "rear_guard": 1
+        }
+      },
+      {
+        "name": "08 – Szervizfedelek és elektronikai tartók",
+        "objects": 6,
+        "parts": {
+          "cover_electronics": 1,
+          "pcb_tray": 1,
+          "cover_drive": 1,
+          "cover_idler": 1,
+          "pin_service_cover": 1,
+          "xiao_holder": 1
+        }
+      }
+    ],
+    "total_instances": 23,
+    "unique_parts": 20,
+    "bytes": 331772
+  },
+  {
+    "file": "P0_02_Futoszalag_P1S_PETG.3mf",
+    "layer_mm": 0.16,
+    "plates": [
+      {
+        "name": "Lánctag 1/7 – 9 db + 9 dugó",
+        "objects": 18,
+        "parts": {
+          "link": 9,
+          "pin_cap": 9
+        }
+      },
+      {
+        "name": "Lánctag 2/7 – 9 db + 9 dugó",
+        "objects": 18,
+        "parts": {
+          "link": 9,
+          "pin_cap": 9
+        }
+      },
+      {
+        "name": "Lánctag 3/7 – 9 db + 9 dugó",
+        "objects": 18,
+        "parts": {
+          "link": 9,
+          "pin_cap": 9
+        }
+      },
+      {
+        "name": "Lánctag 4/7 – 9 db + 9 dugó",
+        "objects": 18,
+        "parts": {
+          "link": 9,
+          "pin_cap": 9
+        }
+      },
+      {
+        "name": "Lánctag 5/7 – 9 db + 9 dugó",
+        "objects": 18,
+        "parts": {
+          "link": 9,
+          "pin_cap": 9
+        }
+      },
+      {
+        "name": "Lánctag 6/7 – 9 db + 9 dugó",
+        "objects": 18,
+        "parts": {
+          "link": 9,
+          "pin_cap": 9
+        }
+      },
+      {
+        "name": "Lánctag 7/7 – 8 db + 8 dugó",
+        "objects": 16,
+        "parts": {
+          "link": 8,
+          "pin_cap": 8
+        }
+      },
+      {
+        "name": "08 – Fogaskerekek, lánckerekek, csapágyhordozók",
+        "objects": 13,
+        "parts": {
+          "sprocket": 6,
+          "bearing_carrier": 4,
+          "gear_motor": 1,
+          "gear_axle": 1,
+          "shaft_collar": 1
+        }
+      },
+      {
+        "name": "09 – Csúszdacsatlakozó és motortartó",
+        "objects": 2,
+        "parts": {
+          "inlet": 1,
+          "motor_mount": 1
+        }
+      }
+    ],
+    "total_instances": 139,
+    "unique_parts": 9,
+    "bytes": 300507
+  },
+  {
+    "file": "P0_03_Opcionalis_terelo_P1S_PETG.3mf",
+    "layer_mm": 0.2,
+    "plates": [
+      {
+        "name": "Opcionális – csak a hulladékteszt után",
+        "objects": 1,
+        "parts": {
+          "front_diverter": 1
+        }
+      }
+    ],
+    "total_instances": 1,
+    "unique_parts": 1,
+    "bytes": 19974
+  }
+]

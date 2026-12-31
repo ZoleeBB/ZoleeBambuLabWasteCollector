@@ -1,0 +1,298 @@
+{
+  "status": "PASS",
+  "projects": [
+    {
+      "file": "P0_00_Proba_P1S_PETG.3mf",
+      "printer": "Bambu Lab P1S",
+      "nozzle": "0.4",
+      "material": "PETG",
+      "layer_height": "0.16",
+      "objects": 20,
+      "unique_meshes": 10,
+      "plates": [
+        {
+          "plate": 1,
+          "name": "Próba 1 – szalag és hajtás",
+          "instances": 18,
+          "parts": {
+            "link": 3,
+            "sprocket": 2,
+            "gear_motor": 1,
+            "gear_axle": 1,
+            "bearing_carrier": 1,
+            "shaft_collar": 1,
+            "xiao_holder": 1,
+            "pin_cap": 8
+          },
+          "pass": true
+        },
+        {
+          "plate": 2,
+          "name": "Próba 2 – csúszda és motortartó",
+          "instances": 2,
+          "parts": {
+            "inlet": 1,
+            "motor_mount": 1
+          },
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "file": "P0_01_Tartaly_P1S_PETG.3mf",
+      "printer": "Bambu Lab P1S",
+      "nozzle": "0.4",
+      "material": "PETG",
+      "layer_height": "0.2",
+      "objects": 23,
+      "unique_meshes": 20,
+      "plates": [
+        {
+          "plate": 1,
+          "name": "01 – Első tartályhéj",
+          "instances": 1,
+          "parts": {
+            "shell_front": 1
+          },
+          "pass": true
+        },
+        {
+          "plate": 2,
+          "name": "02 – Hátsó tartályhéj",
+          "instances": 1,
+          "parts": {
+            "shell_rear": 1
+          },
+          "pass": true
+        },
+        {
+          "plate": 3,
+          "name": "03 – Első tető és 4 illesztőkulcs",
+          "instances": 5,
+          "parts": {
+            "lid_front": 1,
+            "splice_key": 4
+          },
+          "pass": true
+        },
+        {
+          "plate": 4,
+          "name": "04 – Hátsó tető",
+          "instances": 1,
+          "parts": {
+            "lid_rear": 1
+          },
+          "pass": true
+        },
+        {
+          "plate": 5,
+          "name": "05 – Első belső szalagtámasz",
+          "instances": 1,
+          "parts": {
+            "deck_front": 1
+          },
+          "pass": true
+        },
+        {
+          "plate": 6,
+          "name": "06 – Hátsó belső szalagtámasz",
+          "instances": 1,
+          "parts": {
+            "deck_rear": 1
+          },
+          "pass": true
+        },
+        {
+          "plate": 7,
+          "name": "07 – Elülső gát, oldalperemek és hátsó gát",
+          "instances": 7,
+          "parts": {
+            "skirt_left_front": 1,
+            "skirt_left_rear": 1,
+            "skirt_right_front": 1,
+            "skirt_right_rear": 1,
+            "bridge": 1,
+            "wiper_clamp": 1,
+            "rear_guard": 1
+          },
+          "pass": true
+        },
+        {
+          "plate": 8,
+          "name": "08 – Szervizfedelek és elektronikai tartók",
+          "instances": 6,
+          "parts": {
+            "cover_electronics": 1,
+            "pcb_tray": 1,
+            "cover_drive": 1,
+            "cover_idler": 1,
+            "pin_service_cover": 1,
+            "xiao_holder": 1
+          },
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "file": "P0_02_Futoszalag_P1S_PETG.3mf",
+      "printer": "Bambu Lab P1S",
+      "nozzle": "0.4",
+      "material": "PETG",
+      "layer_height": "0.16",
+      "objects": 139,
+      "unique_meshes": 9,
+      "plates": [
+        {
+          "plate": 1,
+          "name": "Lánctag 1/7 – 9 db + 9 dugó",
+          "instances": 18,
+          "parts": {
+            "link": 9,
+            "pin_cap": 9
+          },
+          "pass": true
+        },
+        {
+          "plate": 2,
+          "name": "Lánctag 2/7 – 9 db + 9 dugó",
+          "instances": 18,
+          "parts": {
+            "link": 9,
+            "pin_cap": 9
+          },
+          "pass": true
+        },
+        {
+          "plate": 3,
+          "name": "Lánctag 3/7 – 9 db + 9 dugó",
+          "instances": 18,
+          "parts": {
+            "link": 9,
+            "pin_cap": 9
+          },
+          "pass": true
+        },
+        {
+          "plate": 4,
+          "name": "Lánctag 4/7 – 9 db + 9 dugó",
+          "instances": 18,
+          "parts": {
+            "link": 9,
+            "pin_cap": 9
+          },
+          "pass": true
+        },
+        {
+          "plate": 5,
+          "name": "Lánctag 5/7 – 9 db + 9 dugó",
+          "instances": 18,
+          "parts": {
+            "link": 9,
+            "pin_cap": 9
+          },
+          "pass": true
+        },
+        {
+          "plate": 6,
+          "name": "Lánctag 6/7 – 9 db + 9 dugó",
+          "instances": 18,
+          "parts": {
+            "link": 9,
+            "pin_cap": 9
+          },
+          "pass": true
+        },
+        {
+          "plate": 7,
+          "name": "Lánctag 7/7 – 8 db + 8 dugó",
+          "instances": 16,
+          "parts": {
+            "link": 8,
+            "pin_cap": 8
+          },
+          "pass": true
+        },
+        {
+          "plate": 8,
+          "name": "08 – Fogaskerekek, lánckerekek, csapágyhordozók",
+          "instances": 13,
+          "parts": {
+            "sprocket": 6,
+            "bearing_carrier": 4,
+            "gear_motor": 1,
+            "gear_axle": 1,
+            "shaft_collar": 1
+          },
+          "pass": true
+        },
+        {
+          "plate": 9,
+          "name": "09 – Csúszdacsatlakozó és motortartó",
+          "instances": 2,
+          "parts": {
+            "inlet": 1,
+            "motor_mount": 1
+          },
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "file": "P0_03_Opcionalis_terelo_P1S_PETG.3mf",
+      "printer": "Bambu Lab P1S",
+      "nozzle": "0.4",
+      "material": "PETG",
+      "layer_height": "0.2",
+      "objects": 1,
+      "unique_meshes": 1,
+      "plates": [
+        {
+          "plate": 1,
+          "name": "Opcionális – csak a hulladékteszt után",
+          "instances": 1,
+          "parts": {
+            "front_diverter": 1
+          },
+          "pass": true
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "production_counts": {
+    "shell_front": 1,
+    "shell_rear": 1,
+    "lid_front": 1,
+    "splice_key": 4,
+    "lid_rear": 1,
+    "deck_front": 1,
+    "deck_rear": 1,
+    "skirt_left_front": 1,
+    "skirt_left_rear": 1,
+    "skirt_right_front": 1,
+    "skirt_right_rear": 1,
+    "bridge": 1,
+    "wiper_clamp": 1,
+    "rear_guard": 1,
+    "cover_electronics": 1,
+    "pcb_tray": 1,
+    "cover_drive": 1,
+    "cover_idler": 1,
+    "pin_service_cover": 1,
+    "xiao_holder": 1,
+    "link": 62,
+    "pin_cap": 62,
+    "sprocket": 6,
+    "bearing_carrier": 4,
+    "gear_motor": 1,
+    "gear_axle": 1,
+    "shaft_collar": 1,
+    "inlet": 1,
+    "motor_mount": 1,
+    "front_diverter": 1
+  },
+  "limitations": "ZIP/XML/mesh/settings/bounds/count validation only; not a Bambu Studio slice or physical print."
+}
