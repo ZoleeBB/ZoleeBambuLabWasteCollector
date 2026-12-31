@@ -1,0 +1,542 @@
+[
+  {
+    "part": "link",
+    "faces": 3820,
+    "extent_mm": [
+      15.4,
+      180.0,
+      6.5
+    ],
+    "min_z_mm": 0.0,
+    "volume_cm3": 4.581,
+    "components": 1,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_faces": 0,
+    "min_face_area_mm2": 0.02685127792828723,
+    "pass_mesh": true,
+    "qty": 72
+  },
+  {
+    "part": "sprocket",
+    "faces": 1200,
+    "extent_mm": [
+      20.646,
+      21.0,
+      6.0
+    ],
+    "min_z_mm": 0.0,
+    "volume_cm3": 1.465,
+    "components": 1,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_faces": 0,
+    "min_face_area_mm2": 0.0002803631448210034,
+    "pass_mesh": true,
+    "qty": 6
+  },
+  {
+    "part": "pin_cap",
+    "faces": 316,
+    "extent_mm": [
+      4.5,
+      4.5,
+      2.0
+    ],
+    "min_z_mm": 0.0,
+    "volume_cm3": 0.021,
+    "components": 1,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_faces": 0,
+    "min_face_area_mm2": 0.002883990912266654,
+    "pass_mesh": true,
+    "qty": 72
+  },
+  {
+    "part": "shaft_collar",
+    "faces": 508,
+    "extent_mm": [
+      15.0,
+      15.0,
+      6.5
+    ],
+    "min_z_mm": 0.0,
+    "volume_cm3": 0.787,
+    "components": 1,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_faces": 0,
+    "min_face_area_mm2": 0.0010615914791074251,
+    "pass_mesh": true,
+    "qty": 1
+  },
+  {
+    "part": "gear_motor",
+    "faces": 2936,
+    "extent_mm": [
+      29.991,
+      29.792,
+      7.0
+    ],
+    "min_z_mm": 0.0,
+    "volume_cm3": 3.754,
+    "components": 1,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_faces": 0,
+    "min_face_area_mm2": 0.0001625829295955686,
+    "pass_mesh": true,
+    "qty": 1
+  },
+  {
+    "part": "gear_axle",
+    "faces": 2912,
+    "extent_mm": [
+      29.991,
+      29.792,
+      7.0
+    ],
+    "min_z_mm": 0.0,
+    "volume_cm3": 3.496,
+    "components": 1,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_faces": 0,
+    "min_face_area_mm2": 0.0001625829295955686,
+    "pass_mesh": true,
+    "qty": 1
+  },
+  {
+    "part": "bearing_carrier",
+    "faces": 1600,
+    "extent_mm": [
+      33.6,
+      26.8,
+      9.0
+    ],
+    "min_z_mm": 0.0,
+    "volume_cm3": 2.562,
+    "components": 1,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_faces": 0,
+    "min_face_area_mm2": 0.07462211735764868,
+    "pass_mesh": true,
+    "qty": 4
+  },
+  {
+    "part": "motor_mount",
+    "faces": 1088,
+    "extent_mm": [
+      34.0,
+      12.7,
+      28.1
+    ],
+    "min_z_mm": -0.0,
+    "volume_cm3": 2.442,
+    "components": 1,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_faces": 0,
+    "min_face_area_mm2": 0.000929365181036701,
+    "pass_mesh": true,
+    "qty": 1
+  },
+  {
+    "part": "inlet",
+    "faces": 2102,
+    "extent_mm": [
+      48.0,
+      80.984,
+      49.246
+    ],
+    "min_z_mm": -0.0,
+    "volume_cm3": 26.403,
+    "components": 1,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_faces": 0,
+    "min_face_area_mm2": 2.2146966307755998e-05,
+    "pass_mesh": true,
+    "qty": 1
+  },
+  {
+    "part": "shell_front",
+    "faces": 7764,
+    "extent_mm": [
+      215.0,
+      220.0,
+      150.0
+    ],
+    "min_z_mm": 0.0,
+    "volume_cm3": 484.163,
+    "components": 1,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_faces": 0,
+    "min_face_area_mm2": 6.3300831243395805e-09,
+    "pass_mesh": true,
+    "qty": 1
+  },
+  {
+    "part": "shell_rear",
+    "faces": 5856,
+    "extent_mm": [
+      205.0,
+      220.0,
+      150.0
+    ],
+    "min_z_mm": 0.0,
+    "volume_cm3": 469.271,
+    "components": 1,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_faces": 0,
+    "min_face_area_mm2": 0.00013427052181214094,
+    "pass_mesh": true,
+    "qty": 1
+  },
+  {
+    "part": "splice_key",
+    "faces": 540,
+    "extent_mm": [
+      44.0,
+      18.0,
+      3.0
+    ],
+    "min_z_mm": 0.0,
+    "volume_cm3": 2.268,
+    "components": 1,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_faces": 0,
+    "min_face_area_mm2": 0.22514648263495474,
+    "pass_mesh": true,
+    "qty": 4
+  },
+  {
+    "part": "deck_front",
+    "faces": 1196,
+    "extent_mm": [
+      148.0,
+      187.5,
+      9.1
+    ],
+    "min_z_mm": 0.0,
+    "volume_cm3": 97.356,
+    "components": 1,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_faces": 0,
+    "min_face_area_mm2": 6.426125764846802e-07,
+    "pass_mesh": true,
+    "qty": 1
+  },
+  {
+    "part": "deck_rear",
+    "faces": 1196,
+    "extent_mm": [
+      148.5,
+      187.5,
+      9.1
+    ],
+    "min_z_mm": 0.0,
+    "volume_cm3": 97.643,
+    "components": 1,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_faces": 0,
+    "min_face_area_mm2": 1.4826655387878418e-06,
+    "pass_mesh": true,
+    "qty": 1
+  },
+  {
+    "part": "skirt_left_front",
+    "faces": 396,
+    "extent_mm": [
+      150.0,
+      11.5,
+      12.0
+    ],
+    "min_z_mm": -0.0,
+    "volume_cm3": 10.5,
+    "components": 1,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_faces": 0,
+    "min_face_area_mm2": 0.0011730734258890152,
+    "pass_mesh": true,
+    "qty": 1
+  },
+  {
+    "part": "skirt_left_rear",
+    "faces": 396,
+    "extent_mm": [
+      176.5,
+      11.5,
+      12.0
+    ],
+    "min_z_mm": -0.0,
+    "volume_cm3": 12.364,
+    "components": 1,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_faces": 0,
+    "min_face_area_mm2": 0.0011730734258890152,
+    "pass_mesh": true,
+    "qty": 1
+  },
+  {
+    "part": "skirt_right_front",
+    "faces": 404,
+    "extent_mm": [
+      150.0,
+      4.0,
+      12.0
+    ],
+    "min_z_mm": -0.0,
+    "volume_cm3": 4.759,
+    "components": 1,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_faces": 0,
+    "min_face_area_mm2": 0.029564300682977773,
+    "pass_mesh": true,
+    "qty": 1
+  },
+  {
+    "part": "skirt_right_rear",
+    "faces": 404,
+    "extent_mm": [
+      176.5,
+      4.0,
+      12.0
+    ],
+    "min_z_mm": -0.0,
+    "volume_cm3": 5.604,
+    "components": 1,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_faces": 0,
+    "min_face_area_mm2": 0.029564300682977773,
+    "pass_mesh": true,
+    "qty": 1
+  },
+  {
+    "part": "bridge",
+    "faces": 1464,
+    "extent_mm": [
+      51.8,
+      191.5,
+      4.05
+    ],
+    "min_z_mm": -0.0,
+    "volume_cm3": 36.121,
+    "components": 1,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_faces": 0,
+    "min_face_area_mm2": 0.010040897217550082,
+    "pass_mesh": true,
+    "qty": 1
+  },
+  {
+    "part": "wiper_clamp",
+    "faces": 712,
+    "extent_mm": [
+      9.0,
+      180.0,
+      2.6
+    ],
+    "min_z_mm": 0.0,
+    "volume_cm3": 3.997,
+    "components": 1,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_faces": 0,
+    "min_face_area_mm2": 0.1839118164393767,
+    "pass_mesh": true,
+    "qty": 1
+  },
+  {
+    "part": "rear_guard",
+    "faces": 382,
+    "extent_mm": [
+      25.52,
+      125.906,
+      10.467
+    ],
+    "min_z_mm": 0.0333,
+    "volume_cm3": 7.067,
+    "components": 1,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_faces": 0,
+    "min_face_area_mm2": 0.00020716403014375828,
+    "pass_mesh": true,
+    "qty": 1
+  },
+  {
+    "part": "cover_drive",
+    "faces": 796,
+    "extent_mm": [
+      76.5,
+      37.5,
+      3.0
+    ],
+    "min_z_mm": 0.0,
+    "volume_cm3": 8.498,
+    "components": 1,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_faces": 0,
+    "min_face_area_mm2": 0.028851954673882574,
+    "pass_mesh": true,
+    "qty": 1
+  },
+  {
+    "part": "cover_idler",
+    "faces": 796,
+    "extent_mm": [
+      49.5,
+      38.0,
+      3.0
+    ],
+    "min_z_mm": 0.0,
+    "volume_cm3": 5.534,
+    "components": 1,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_faces": 0,
+    "min_face_area_mm2": 0.04866456985473633,
+    "pass_mesh": true,
+    "qty": 1
+  },
+  {
+    "part": "cover_electronics",
+    "faces": 1992,
+    "extent_mm": [
+      109.5,
+      81.5,
+      3.0
+    ],
+    "min_z_mm": 0.0,
+    "volume_cm3": 26.267,
+    "components": 1,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_faces": 0,
+    "min_face_area_mm2": 0.028847089077316923,
+    "pass_mesh": true,
+    "qty": 1
+  },
+  {
+    "part": "pcb_tray",
+    "faces": 1412,
+    "extent_mm": [
+      94.0,
+      67.0,
+      2.4
+    ],
+    "min_z_mm": 0.0,
+    "volume_cm3": 10.656,
+    "components": 1,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_faces": 0,
+    "min_face_area_mm2": 0.09565726447908673,
+    "pass_mesh": true,
+    "qty": 1
+  },
+  {
+    "part": "xiao_holder",
+    "faces": 500,
+    "extent_mm": [
+      24.0,
+      20.0,
+      5.0
+    ],
+    "min_z_mm": 0.0,
+    "volume_cm3": 0.793,
+    "components": 1,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_faces": 0,
+    "min_face_area_mm2": 0.00015949944099702407,
+    "pass_mesh": true,
+    "qty": 1
+  },
+  {
+    "part": "lid_front",
+    "faces": 612,
+    "extent_mm": [
+      211.8,
+      188.55,
+      4.5
+    ],
+    "min_z_mm": 0.0,
+    "volume_cm3": 115.45,
+    "components": 1,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_faces": 0,
+    "min_face_area_mm2": 0.14018765452783555,
+    "pass_mesh": true,
+    "qty": 1
+  },
+  {
+    "part": "lid_rear",
+    "faces": 596,
+    "extent_mm": [
+      201.8,
+      188.55,
+      3.0
+    ],
+    "min_z_mm": 0.0,
+    "volume_cm3": 112.645,
+    "components": 1,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_faces": 0,
+    "min_face_area_mm2": 0.1401854447394726,
+    "pass_mesh": true,
+    "qty": 1
+  },
+  {
+    "part": "pin_service_cover",
+    "faces": 276,
+    "extent_mm": [
+      22.0,
+      14.0,
+      2.4
+    ],
+    "min_z_mm": 0.0,
+    "volume_cm3": 0.71,
+    "components": 1,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_faces": 0,
+    "min_face_area_mm2": 0.3293354049423783,
+    "pass_mesh": true,
+    "qty": 1
+  },
+  {
+    "part": "front_diverter",
+    "faces": 136,
+    "extent_mm": [
+      41.0,
+      65.0,
+      30.0
+    ],
+    "min_z_mm": 0.0,
+    "volume_cm3": 46.443,
+    "components": 1,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_faces": 0,
+    "min_face_area_mm2": 0.03373922663740814,
+    "pass_mesh": true,
+    "qty": 1
+  }
+]
