@@ -31,5 +31,7 @@ int main(){
  {Fake f;Logic l(f);auto c=config();c.mode=Mode::Bridge;l.boot(c,Saved{},0);clear(l);l.link(2100,true);l.report(2100,Print::Running,0,"x");l.report(2200,Print::Running,1,"x");assert(l.pending);cover(l,2300);assert(f.active&&!l.pending);}
  {Fake f;Logic l(f);auto c=config();c.mode=Mode::Bridge;c.finish=true;l.boot(c,Saved{},0);clear(l);l.link(2100,true);l.report(2100,Print::Running,0,"x");l.report(2200,Print::Finished,0,"x");l.tick(2200,0);assert(f.active&&l.cause==Cause::Finish);}
  {assert(elapsed(5,UINT32_MAX-5,10));assert(due(5,UINT32_MAX));}
- puts("14 controller scenarios PASS");
+ {Fake f;Logic l(f);auto c=config();c.mode=Mode::Bridge;l.boot(c,Saved{},0);clear(l);l.link(2100,true);l.report(2100,Print::Running,0,"job");l.link(2200,false);l.link(2300,true);l.report(2300,Print::Running,-1,"job");l.report(2400,Print::Unknown,2,"job");assert(!l.pending&&l.saved.changes==0);l.report(2500,Print::Unknown,3,"job");assert(l.pending&&l.saved.changes==1);}
+ {Fake f;Logic l(f);auto c=config();c.mode=Mode::Direct;c.pause=true;c.resume=true;Saved s;s.fault=Fault::Stall;strcpy(s.job,"job");l.boot(c,s,0);clear(l);l.link(2100,true);l.report(2200,Print::Paused,0,"job");l.command(Cmd::Button,2300,0,true);assert(f.resumes==0);}
+ puts("16 controller scenarios PASS");
 }
