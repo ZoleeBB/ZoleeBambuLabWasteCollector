@@ -36,7 +36,7 @@ A rajzok az azonos nevű hálózatokat összekötöttnek tekintik. J1 = DC aljza
 | U2 D2 (GPIO3) | nincs | Strapping pin, nem használandó külső fix fel-/lehúzással. |
 | C8 100 nF | 3V3 ↔ GND | XIAO melletti opcionális helyi puffer, a modul saját kondenzátorain felül. |
 
-A GPIO-kiosztás géppel feldolgozható formában: [electronics-pinmap.csv](electronics-pinmap.csv). A 12 mm gomb helyi kézi léptetésre szolgálhat, lenyomva tartás alatt, szigorú futásidő-korláttal és elengedésre leállással; a pontos funkció a firmware-ben véglegesítendő. Nem vészleállító és nem fedélretesz.
+A GPIO-kiosztás géppel feldolgozható formában: [electronics-pinmap.csv](electronics-pinmap.csv). A 12 mm gomb rövid megnyomásra időkorlátos kotrást indít, futáskor leállít, hibában nyugtáz; 8 s hosszan AP módot aktivál. A [firmware-spec.md](firmware-spec.md) írja le a részleteket. Nem vészleállító és nem fedélretesz.
 
 ## 3. Modulok és mechanikai elrendezés
 
@@ -50,7 +50,7 @@ A GPIO-kiosztás géppel feldolgozható formában: [electronics-pinmap.csv](elec
 
 ## 4. Működés és védelem
 
-A biztosított, polaritásvédett V12_F közvetlenül táplálja a buckot és a DRV8871-et. A motor szoftveres leállításakor IN1 = IN2 = LOW, de a motorvezérlő táp alatt marad. Ez nem fizikai megszakítás. Resetkor, Wi-Fi/MQTT megszakadáskor vagy hibakor a motorparancs szűnjön meg, és a következő üzemhez új, explicit engedélyezés kell. Húzd ki a DC-t és az USB-t, mielőtt a készülékhez nyúlsz. USB csak programozás/szerviz esetén, kihúzott DC adapterrel; a firmware külön letiltott karbantartási üzemmódja szükséges, mielőtt DC-t újra csatlakoztatnál, mert a motorág állapotát már nem méri külön bemenet.
+A biztosított, polaritásvédett V12_F közvetlenül táplálja a buckot és a DRV8871-et. A motor szoftveres leállításakor IN1 = IN2 = LOW, de a motorvezérlő táp alatt marad. Ez nem fizikai megszakítás. Resetkor vagy hibakor a motorparancs szűnik meg; mentett hiba és előző megszakadt motorfutás kézi nyugtázást igényel. Beüzemelés után hibamentes bootkor automatikus engedélyezés lehetséges, hálózatvesztés után a választható helyi optikai üzem új eseményre indulhat. Húzd ki a DC-t és az USB-t, mielőtt a készülékhez nyúlsz. USB csak programozás/szerviz esetén, kihúzott DC adapterrel; a firmware külön letiltott karbantartási üzemmódja szükséges, mielőtt DC-t újra csatlakoztatnál, mert a motorág állapotát már nem méri külön bemenet.
 
 - F1 a kábel rövidzárlati túláramvédelme, nem elakadásérzékelő. A 2 A első jelölt, a tápegység esetleges saját áramkorlátozása miatt nem garantált az olvadási idő; ne válts vakon 3 A-ra. A 12 V adapter legyen igazolt 3 A, zárlatvédett; a 2 A-nál nagyobb próbaterhelés nélkül is igazolni kell a tartós és induló áramot és hőmérsékletet.
 - DRV8871 a TI szerint 6,5–45 V üzemi VM és 3,6 A csúcsú meghajtó, 3,3 V logika megfelelő (VIH min. 1,5 V). IN1/IN2 LOW/LOW = szabadonfutás/sleep; HIGH/LOW és LOW/HIGH két irány; HIGH/HIGH fékezés. Az előreirányt üres mechanikával ellenőrizd. Kezdetben csak előre, PWM 15–20 kHz, kis kitöltésről indulva, korlátozott futásidővel. Újraindításkor mindkettő LOW, még hálózat és optika előtt.
