@@ -6,6 +6,8 @@ Ez a [kapcsolási rajzok](electronics.md) közérthető, ponttól pontig követh
 
 **Bekötéskor a 12 V-os adapter és az USB is legyen kihúzva.** Nincs fedélretesz: a motor a beüzemelést követően magától is indulhat. Csak 12 V SELV adapterrel, áramkorlátozott első próbával és burkolattal dolgozz; ha egy jelölés nem egyezik az alkatrészeddel, ne találgass.
 
+**Külön próbanyákhoz:** [KiCad/PDF kapcsolási rajz és J10–J19 forrpontok részletes listája](probanyak-E02.md). Ez az útmutató továbbra is a teljes E0.2 áramkört, a külön kábelbe kerülő alkatrészeket is tartalmazza.
+
 ## 1. Alkatrészek és jelölésük
 
 | Jel | Darab | Érték / típus |

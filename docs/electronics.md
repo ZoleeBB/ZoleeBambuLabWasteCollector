@@ -4,6 +4,8 @@
 
 ## 1. Kapcsolási rajzok
 
+**Próbanyáktervezéshez:** [KiCad/PDF kapcsolási rajz és külön forrpont-/kábelköteg-lista](probanyak-E02.md). Ez csak a nyákra kerülő passzív alkatrészeket rajzolja; a soros ellenállások, diódák és biztosíték a kábelben, C5/C6 a motornál/enkódernél maradnak. Az alábbi rajzok és teljes bekötések változatlanul érvényesek.
+
 ![Tápellátás](electronics-power.png)
 
 ![Vezérlés, optika és enkóder](electronics-signals.png)
@@ -83,4 +85,4 @@ Az IR LED (940 nm) 220 Ω-ról kiindulva hozzávetőleg 9–10 mA áramú (Vf m�
 - [ONPOW 12 mm NO](https://www.hestore.hu/prod_10037302.html) (jelszintű használatra; a tényleges kisáramú kontaktus bemérendő).
 - [MINI560-PRO-5V](https://www.hestore.hu/prod_10049277.html), [P6SMBJ15A](https://www.hestore.hu/prod_10046889.html), [470 µF 35 V low ESR](https://www.hestore.hu/prod_10028485.html), [TSAL6100](https://www.hestore.hu/prod_10036187.html), [IRR940-5F](https://www.hestore.hu/prod_10041890.html).
 - [Littelfuse: biztosítékválasztás (DC feszültség, zárlati áram, indulási áram)](https://www.littelfuse.com/products/fuses-overcurrent-protection/fuses).
-- Teljes beszerzési lista: [BOM.md](BOM.md). A rajzok reprodukálhatóak: `python3 tools/draw_electronics.py`. A jelenlegi dokumentáció logikai és számítási ellenőrzés, nem végleges kapcsolásmérés és nem PCB-gyártási terv.
+- Teljes beszerzési lista: [BOM.md](BOM.md). A régebbi három szemléltető PNG rajz reprodukálható: `python3 tools/draw_electronics.py`. A jelenlegi dokumentáció logikai és számítási ellenőrzés, nem végleges kapcsolásmérés és nem PCB-gyártási terv.

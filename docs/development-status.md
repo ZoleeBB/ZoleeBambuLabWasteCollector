@@ -14,6 +14,7 @@
 - [x] [Részletes kezdő bekötési útmutató](bekotes-kezdoknek.md), a változatlan E0.2 kapcsoláshoz.
 - [x] E0.2 egyszerűsített, relé és mikrokapcsolók nélküli elektronikai BOM-ellenőrzés, bekötéslista, három rajz és ESP32 lábkiosztás.
 - [x] F1 a saját 5 × 20 mm-es, zárt lengő biztosítéktartóhoz dokumentálva; P0.3 geometria változatlan. A tényleges tartó beépíthetősége, DC-minősítése és a biztosíték értéke bemérendő.
+- [x] [E0.2 próbanyák: szerkeszthető KiCad és PDF rajz, 29 forrpont, külön kábelköteg](probanyak-E02.md); KiCad ERC 0 hiba / 0 figyelmeztetés, exportált hálózatlista 59 érintkezője ellenőrizve. Nincs kész PCB-layout vagy igazolt fizikai működés.
 - [ ] Motor- és optikai mérés, áramkorlát, tápvédelem, rögzítés, fix védőburkolatok fizikai hozzáférés-ellenőrzése (nincs fedélretesz).
 - [x] Firmware 0.1.0 forrás: önálló/közvetlen/bridge MQTT, kétnyelvű web UI, optika, enkóder, NVS és opcionális pause/resume; 16 host állapotgép-teszt.
 - [x] ESP32-S3 fordítás és böngészős UI teszt GitHub Actions-ben; a végső firmware-hez az Actions build artifactját kell használni.

@@ -28,6 +28,7 @@ A Bambu Lab P1S színes nyomtatásakor keletkező filamenthulladékot automatiku
 | Digitális mesh audit | [mesh-audit.json](docs/mesh-audit.json) |
 | **Bekötés kezdőknek: minden alkatrész és csatlakozás** | [bekotes-kezdoknek.md](docs/bekotes-kezdoknek.md) |
 | Elektronikai terv, kapcsolási rajzok, bekötéslista | [electronics.md](docs/electronics.md) |
+| **Próbanyák – szabványos kapcsolási rajz és forrpontlista** | [PDF](electronics/Zolee_WasteCollector_E02_probanyak.pdf) · [KiCad](electronics/Zolee_WasteCollector_E02_probanyak.kicad_sch) · [bekötés](docs/probanyak-E02.md) |
 | Firmware 0.1.0, specifikáció | [firmware-spec.md](docs/firmware-spec.md) |
 | Firmware forrás, fordítás és MQTT | [firmware/README.md](firmware/README.md) |
 | Automatikus firmware-kiadás és USB/OTA | [releases.md](docs/releases.md) · [GitHub Releases](https://github.com/ZoleeBB/ZoleeBambuLabWasteCollector/releases) |
