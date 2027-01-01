@@ -82,9 +82,10 @@ void color(uint8_t r,uint8_t g,uint8_t b){int k=conf.settings.brightness;ledcWri
 uint8_t pulse(uint32_t n,uint32_t period){uint32_t p=n%period;return 20+235*(p<period/2?p:period-p)/(period/2);}
 void renderLed(uint32_t n){
  if(logic.saved.fault!=Fault::None||!persistOK){color(n%250<125?255:0,0,0);return;}
- if(setupMode||(!wifiUp&&conf.ssid[0])){color(0,0,n%800<400?255:30);return;}
+ if(setupMode){color(0,0,n%800<400?255:30);return;}
  if(logic.pink){color(255,0,100);return;}
  if(logic.running){auto p=pulse(n,1400);color(0,p,p);return;}
+ if(!wifiUp&&conf.ssid[0]&&(conf.settings.mode!=Mode::Local||!elapsed(n,logic.bootAt,15000))){color(0,0,n%800<400?255:30);return;}
  if(conf.settings.mode!=Mode::Local&&!logic.fresh(n)){auto p=n%2000<400?160:0;color(p,0,p);return;}
  if(logic.printer==wc::Print::Finished&&!elapsed(n,logic.activityAt,uint32_t(conf.settings.finishMin)*60000)){color(0,pulse(n,2500),0);return;}
  if(logic.printer==wc::Print::Running||logic.printer==wc::Print::Paused||(conf.settings.mode==Mode::Local&&!elapsed(n,logic.activityAt,300000))){color(0,255,0);return;}
