@@ -23,6 +23,7 @@ jobs:
           python-version: '3.11'
       - run: pip install playwright==1.51.0
       - run: playwright install --with-deps chromium
+      - run: python tools/prepare_support.py --check
       - run: python firmware/test/test_ui.py
   build:
     needs: web-ui

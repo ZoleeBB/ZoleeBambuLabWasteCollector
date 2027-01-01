@@ -1,3 +1,5 @@
+![Zolee Bambu Lab Waste Collector – projektbanner](assets/branding/banner.jpg)
+
 # Zolee Bambu Lab Waste Collector
 
 <p align="center">

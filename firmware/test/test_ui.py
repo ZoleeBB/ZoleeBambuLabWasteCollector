@@ -21,7 +21,20 @@ with sync_playwright() as p:
  page.goto("http://wc.local/")
  page.get_by_role("heading",name="Áttekintés").wait_for()
  page.get_by_text("Nyomtatás",exact=True).wait_for()
+ support=page.locator("#development-support")
+ assert support.is_visible()
+ assert support.get_by_role("heading",name="A fejlesztés támogatása").is_visible()
+ assert support.get_by_role("link",name="Támogatás: Revolut.me – új lapon nyílik meg").get_attribute("href")=="https://revolut.me/zoleebb"
+ assert support.get_by_role("link",name="Támogatás: Ko-fi – új lapon nyílik meg").get_attribute("href")=="https://ko-fi.com/E1H8299KGN"
+ assert support.locator("img").get_attribute("src").startswith("data:image/png;base64,")
+ page.wait_for_function("document.querySelector('#development-support img').complete && document.querySelector('#development-support img').naturalWidth > 0")
  page.locator("#en").click();page.get_by_role("heading",name="Overview").wait_for()
+ assert support.get_by_role("heading",name="Support development").is_visible()
+ assert support.get_by_role("link",name="Support: Ko-fi – opens in a new tab").is_visible()
+ assert support.get_by_role("link",name="Support: Revolut.me – opens in a new tab").is_visible()
+ page.set_viewport_size({"width":1280,"height":800})
+ assert support.is_visible() and page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+ page.set_viewport_size({"width":390,"height":844})
  page.locator("nav [data-tab=motor]").click()
  assert page.locator("#resume").is_disabled()
  page.locator("#pause").check()
@@ -38,6 +51,7 @@ with sync_playwright() as p:
  assert not page.locator("#report").is_visible()
  for tab in ["overview","wifi","mqtt","motor","sensor","log","system"]:
   page.locator(f"nav [data-tab={tab}]").click()
+  assert support.is_visible(),tab
   assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),tab
  page.locator("nav [data-tab=log]").click()
  page.wait_for_selector('.log-row[data-seq="2"]')
@@ -48,4 +62,4 @@ with sync_playwright() as p:
  assert posted and posted[-1]["resume"] is False
  assert not errors,errors
  browser.close()
-print("UI mobile mock: navigation, language, TLS defaults, conditional resume, save payload, no overflow/JS errors PASS")
+print("UI mobile mock: navigation, language, TLS defaults, conditional resume, save payload, bilingual support card, unchanged donation links, no overflow/JS errors PASS")

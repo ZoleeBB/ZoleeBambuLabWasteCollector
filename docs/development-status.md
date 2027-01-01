@@ -13,9 +13,11 @@
 - [ ] Próbák alapján CAD revízió; csak utána a teljes méretű nyomtatás és összeszerelés.
 - [x] [Részletes kezdő bekötési útmutató](bekotes-kezdoknek.md), a változatlan E0.2 kapcsoláshoz.
 - [x] E0.2 egyszerűsített, relé és mikrokapcsolók nélküli elektronikai BOM-ellenőrzés, bekötéslista, három rajz és ESP32 lábkiosztás.
+- [x] F1 a saját 5 × 20 mm-es, zárt lengő biztosítéktartóhoz dokumentálva; P0.3 geometria változatlan. A tényleges tartó beépíthetősége, DC-minősítése és a biztosíték értéke bemérendő.
 - [ ] Motor- és optikai mérés, áramkorlát, tápvédelem, rögzítés, fix védőburkolatok fizikai hozzáférés-ellenőrzése (nincs fedélretesz).
 - [x] Firmware 0.1.0 forrás: önálló/közvetlen/bridge MQTT, kétnyelvű web UI, optika, enkóder, NVS és opcionális pause/resume; 16 host állapotgép-teszt.
 - [x] ESP32-S3 fordítás és böngészős UI teszt GitHub Actions-ben; a végső firmware-hez az Actions build artifactját kell használni.
+- [x] Jóváhagyott projektbanner a README elején, projektlogó a kétnyelvű, minden webnézet fölött megjelenő támogatási blokkban.
 - [x] Automatikus kiadási workflow és dokumentáció ([kiadások](releases.md)); PR-merge után indulhat a publikálás, valós release még nincs.
 - [ ] Fizikai firmware üzembehelyezés, valós MQTT pause/resume és végleges BOM.
 - [ ] Üres és terhelt, felügyelt hosszú futásteszt, elakadási tesztek.

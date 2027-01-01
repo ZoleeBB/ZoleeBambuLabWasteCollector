@@ -15,11 +15,13 @@ for k in ('MOTOR_IN1','MOTOR_IN2'):
     assert mapping[k]['initial_state']=='LOW'
 # E0.2: no relay/microswitch or VM optocoupler in purchase rows.
 bom=(root/'docs/BOM.md').read_text()
-for forbidden in ['10046841','10032986','10026029','10020525']:
+for forbidden in ['10046841','10032986','10026029','10020525','10023840','10040279','10040280']:
     assert forbidden not in bom
 docs=(root/'docs/electronics.md').read_text()
 assert 'U3 VM/VIN+' in docs and 'V12_F' in docs
 assert 'Nincs 12 V a gombon' in docs
+assert '5 × 20 mm-es lengő biztosítéktartó' in docs
+assert '5 × 20 mm zárt lengő biztosítéktartó' in bom
 # The beginner guide must agree with the machine-readable pin map and firmware.
 guide = (root/'docs/bekotes-kezdoknek.md').read_text()
 firmware = (root/'firmware/src/main.cpp').read_text()

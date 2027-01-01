@@ -11,7 +11,7 @@ Ez a [kapcsolási rajzok](electronics.md) közérthető, ponttól pontig követh
 | Jel | Darab | Érték / típus |
 |---|---:|---|
 | J1 | 1 | Panel DC aljzat 5,5 × 2,1 mm, középső pozitív (méréssel igazolandó) |
-| F1 | 1 | 2 A / 32 V késes biztosíték első próba; végleges érték mérés után, legfeljebb 3 A |
+| F1 | 1 | 5 × 20 mm, 2 A első jelölt; DC-alkalmas betét zárt lengő tartóban, végleges karakterisztika és érték mérés után, legfeljebb 3 A |
 | D1 | 1 | SB560 Schottky dióda, 5 A / 60 V |
 | D3 | 1 | 1N5819 Schottky dióda, 1 A / 40 V |
 | TVS1 | 1 | P6SMBJ15A egyirányú TVS, 15 V |
@@ -84,7 +84,7 @@ A D1 csíkkal jelölt **katódja** az elosztási pont. Feszültsége a dióda es
 - [ ] D1 katód → TVS1 katód (csíkos vég); TVS1 anód → GND (U3 mellett).
 - [ ] D1 katód → R1 → GND (U1 mellett, a műanyagtól távol).
 
-A 12 V és a motor teljesítményágában 0,5 mm² rézvezetéket használj. A jelágakhoz 0,14–0,25 mm² vezeték javasolt. A biztosítéktartót rögzítsd J1 közelében.
+A 12 V és a motor teljesítményágában 0,5 mm² rézvezetéket használj. A jelágakhoz 0,14–0,25 mm² vezeték javasolt. Az 5 × 20 mm-es zárt lengő biztosítéktartó a J1 középső (+) érintkező és D1 közé kerül, J1-hez minél közelebb. A tartó és betét DC-alkalmasságát, megszakítóképességét, a tartó legalább 3 A-es terhelhetőségét és a saját tartó külső méretét ellenőrizd. Rögzítsd tehermentesítve a kábelköteghez, távol a forgó alkatrészektől; ne húzza a DC aljzatot. A biztosítékot kizárólag leválasztott DC és USB mellett cseréld.
 
 ## 4. 5 V – a XIAO táplálása
 
