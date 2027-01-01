@@ -13,7 +13,7 @@
 - [ ] Próbák alapján CAD revízió; csak utána a teljes méretű nyomtatás és összeszerelés.
 - [x] E0.2 egyszerűsített, relé és mikrokapcsolók nélküli elektronikai BOM-ellenőrzés, bekötéslista, három rajz és ESP32 lábkiosztás.
 - [ ] Motor- és optikai mérés, áramkorlát, tápvédelem, rögzítés, fix védőburkolatok fizikai hozzáférés-ellenőrzése (nincs fedélretesz).
-- [x] Firmware 0.1.0 forrás: önálló/közvetlen/bridge MQTT, kétnyelvű web UI, optika, enkóder, NVS és opcionális pause/resume; 14 host állapotgép-teszt.
+- [x] Firmware 0.1.0 forrás: önálló/közvetlen/bridge MQTT, kétnyelvű web UI, optika, enkóder, NVS és opcionális pause/resume; 16 host állapotgép-teszt.
 - [ ] ESP32-S3 fordítás, fizikai firmware üzembehelyezés, valós MQTT pause/resume és végleges BOM.
 - [ ] Üres és terhelt, felügyelt hosszú futásteszt, elakadási tesztek.
 
