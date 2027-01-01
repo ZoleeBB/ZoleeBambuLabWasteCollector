@@ -40,7 +40,7 @@ with sync_playwright() as p:
   page.locator(f"nav [data-tab={tab}]").click()
   assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),tab
  page.locator("nav [data-tab=log]").click()
- page.wait_for_selector(".log-row[data-seq=2]")
+ page.wait_for_selector('.log-row[data-seq="2"]')
  assert page.locator(".log-row").first.get_attribute("data-seq") == "1"
  assert page.locator(".log-row").last.get_attribute("data-seq") == "2"
  page.locator("nav [data-tab=motor]").click()
