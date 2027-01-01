@@ -25,6 +25,8 @@ A motor és rúd egy rendelésben beszerezhető, mindkettő raktáron volt az el
 
 ## 4. HESTORE – elektronika (E0.2, kapcsolási tervhez ellenőrizve)
 
+A pontos alkatrészjelöléseket és az összes vezetéket az [egyszerűsített, lépésenként követhető bekötési útmutató](bekotes-kezdoknek.md) sorolja fel.
+
 | Darab | Alkatrész | Közvetlen link / megjegyzés |
 |---:|---|---|
 | 1 | Seeed XIAO ESP32-S3 | [10051042](https://www.hestore.hu/prod_10051042.html), már van otthon. |

@@ -14,7 +14,7 @@
 ## Fejlesztési státusz
 1. P0: geometriai CAD és méretpróbák, a lánctag/illesztőnyelv tesztelése. Nem használható felügyelet nélkül.
 2. P1: használható szerkezet, csapágyak, szalag, lehúzó, érintésvédő burkolatok; üres és valós hulladékkal folyamatos teszt.
-3. P2: táp- és vezérlőelektronika, firmware, hibabiztos üzem, MQTT + HTTP API. Terhelési, elakadás-, újraindítás- és hosszú futásteszt.
+3. P2: táp- és vezérlőelektronika, firmware, hibabiztos üzem, MQTT-integráció és helyi webes beállítás (nincs közvetlen Loxone HTTP API). Terhelési, elakadás-, újraindítás- és hosszú futásteszt.
 
 ## Megvalósított P0.3 kivitel
 
@@ -24,7 +24,7 @@
 - A fémcsap Ø3 × 177,5 mm; egyik végen vak ütköző, másikon nyomtatott kivehető záródugó. A két teli tengely Ø8 × 211 mm; a csapágyak 608-2RS (8 × 22 × 7 mm). A csapokat sorjátlanítani kell; a 3,35 mm névleges nyomtatott furat csepp alakú, hogy a fektetett nyomtatásnál ne rogyjon be.
 - Az új elülső híd merev alsó éle a felső szalagsík felett 0,7 mm-re van. A kb. 12,4°-os lejtős fészek és szorítóléc a meglévő 1,5 mm vastag szilikont fogja meg, kb. 12,3 mm szabad, hajlékony szakasszal. A lap beállítható és cserélhető, öt M3×8 süllyesztett fejű csavarral rögzül. A lap enyhén érintse a mozgó szalagot, de ne növelje jelentősen a súrlódást; a merev híd önmagában nem filamentbiztos tömítés. Hátul lehúzóvédő, oldalt négy perem, így a hulladék nem közvetlenül a visszatérő ágra esik.
 - A rámpa belső emelkedése 32,4→60 mm 95 mm-en (kb. 16°). Ennek a szakasznak a simaságát és átcsúszását konkrét hulladékkal kell próbálni. A próbarámpa önállóan nyomtatható; az optikai adó/vevő ebbe kerül. A 180 × 280 mm-es sík szalagrész felett, z=31,3–117 mm között számított kb. 4,3 literes elméleti tér nem azonos a ténylegesen kihasználható kapacitással, mert a hulladék érkezése a nyomtató felőli sávban történik. Az opcionális elülső terelőelem csak áramlási próba után szerelendő be.
-- Két felülről csavarozott fedél, 0,4 mm közös illesztési hézaggal és nyelvekkel; három külső szervizfedél, valamint a szalag összezárásához külön keskeny szerviznyílás. Az elektronikai fedél z=37–110 mm-re került, a 94 × 67 mm PCB-tartóhoz való kiosztás megmaradt. Az előlapi gomb/LED és a DC aljzat alacsonyabbra került. Az új fogózsebek vak kialakításúak, a gyűjtőtér felé zárt hátfallal. A felhasználó kérésére az E0.2 elektronikában nincs fedélretesz; a fix burkolat tényleges hozzáférésvédelmét ellenőrizni kell. Ürítéshez, leemeléshez vagy fedél eltávolításához húzd ki a DC és USB csatlakozót, várd meg a teljes megállást; a motor automatikusan ne induljon táp visszatérésekor.
+- Két felülről csavarozott fedél, 0,4 mm közös illesztési hézaggal és nyelvekkel; három külső szervizfedél, valamint a szalag összezárásához külön keskeny szerviznyílás. Az elektronikai fedél z=37–110 mm-re került, a 94 × 67 mm PCB-tartóhoz való kiosztás megmaradt. Az előlapi gomb/LED és a DC aljzat alacsonyabbra került. Az új fogózsebek vak kialakításúak, a gyűjtőtér felé zárt hátfallal. A felhasználó kérésére az E0.2 elektronikában nincs fedélretesz; a fix burkolat tényleges hozzáférésvédelmét ellenőrizni kell. Ürítéshez, leemeléshez vagy fedél eltávolításához húzd ki a DC és USB csatlakozót, várd meg a teljes megállást; a motor nem folytatja a megszakított futást, de hibamentes, bemért és engedélyezett készüléken új eseményre automatikusan indulhat. Mentett hibát kézzel kell nyugtázni.
 
 ## Gyártási és próbamenet
 

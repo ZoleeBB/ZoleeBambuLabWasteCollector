@@ -1,5 +1,5 @@
 # Zolee Waste Collector firmware – 0.1.0
-Seeed XIAO ESP32-S3 / E0.2 / GA25-370 / DRV8871. **Development prototype. The motor is disabled by default; no physical validation yet.** See [Hungarian manual](../docs/firmware-spec.md) and [electronic wiring](../docs/electronics.md).
+Seeed XIAO ESP32-S3 / E0.2 / GA25-370 / DRV8871. **Development prototype. The motor is disabled by default; no physical validation yet.** See [Hungarian manual](../docs/firmware-spec.md) and [electronic wiring](../docs/electronics.md), [step-by-step wiring guide (Hungarian)](../docs/bekotes-kezdoknek.md).
 
 ## Build / install
 Install Python and [PlatformIO Core](https://platformio.org/install/cli). From the repository root:
@@ -10,7 +10,9 @@ pio run -d firmware -t upload
 pio device monitor -d firmware
 ```
 
-Connect USB with the 12 V DC adapter disconnected. The first programming uses the included partition table (dedicated 64 KiB application NVS, standard Arduino boot offsets and two OTA slots). A factory layout change requires USB programming, not an OTA app-only update. Build output: `firmware/.pio/build/xiao_esp32s3/firmware.bin`. The CI bundle also contains a merged `factory.bin` for first USB programming at address 0x0 (erases settings in the written area; use only for installation/recovery). OTA thereafter uses **only** the application firmware.bin, via System → firmware update, with motor disabled in saved settings and DC unplugged. Use trusted firmware; no signed OTA validation is provided.
+Connect USB with the 12 V DC adapter disconnected. The first programming uses the included partition table (dedicated 64 KiB application NVS, standard Arduino boot offsets and two OTA slots). A factory layout change requires USB programming, not an OTA app-only update. Build output: `firmware/.pio/build/xiao_esp32s3/firmware.bin`. The CI bundle also contains a merged `factory.bin` for first USB programming at address 0x0 (erases settings in the written area; use only for installation/recovery). OTA thereafter uses **only** the application firmware.bin / versioned -ota.bin, via System → firmware update, with motor disabled in saved settings and DC unplugged. Use trusted firmware; no signed OTA validation is provided.
+
+Download the versioned OTA application and complete USB image from [GitHub Releases](https://github.com/ZoleeBB/ZoleeBambuLabWasteCollector/releases) after a release is published. See [release automation](../docs/releases.md). CI artifacts on the development PR are not released builds.
 
 ## Initial setup
 Connect to `Zolee-WasteCollector-XXXX` (open; physically supervise setup), browse to http://192.168.4.1/ if the captive portal does not open. Set Wi-Fi, save, wait for the displayed IP and restart. AP is closed after restart; to reopen it, hold the physical button for 8 seconds. Default mDNS name `zolee-wastecollector.local` (DHCP address from setup is authoritative). Network failure alone will not open an AP. The first setup keeps the motor disabled. Calibrate optical threshold with the assembled, guarded unit while the motor is disconnected; check unloaded motor direction, encoder count and current-limited driver before enabling motor. After commissioning, normal reboot automatically arms after boot delay and valid sensor data. A persisted fault or interrupted run stays latched.

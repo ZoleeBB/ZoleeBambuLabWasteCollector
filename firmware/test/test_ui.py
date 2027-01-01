@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 source=(Path(__file__).resolve().parents[1]/'include/ui.hpp').read_text()
@@ -7,14 +8,14 @@ cfg=dict(mode="bridge",setup=False,ssid="Test",serial="",report="bambu/p1s/repor
 data=dict(version="0.1.0",printer="RUNNING",fault="NONE",motor=False,blocked=False,sensorValid=True,fresh=True,pending=True,telemetry=True,delta=800,off=2000,on=1200,edges=100,rpm=0,starts=2,completed=2,optical=2,changes=3,faults=0,motorSec=20,uptime=100,ip="192.168.0.12")
 errors=[];posted=[]
 with sync_playwright() as p:
- browser=p.chromium.launch(headless=True,args=["--no-sandbox"])
+ browser=p.chromium.launch(headless=True,args=["--no-sandbox"],executable_path=os.environ.get("CHROMIUM_EXECUTABLE"))
  page=browser.new_page(viewport={"width":390,"height":844})
  page.on("pageerror",lambda e: errors.append(str(e)))
  def route(r):
   path=r.request.url.split("wc.local",1)[1]
   if path=="/":return r.fulfill(status=200,content_type="text/html",body=html)
   if path=="/ui/settings" and r.request.method=="POST":posted.append(r.request.post_data_json);return r.fulfill(json={"ok":True})
-  result={"/ui/bootstrap":{"token":"test","name":"test","setup":False},"/ui/settings":cfg,"/ui/state":data,"/ui/log":[dict(seq=1,uptime=10,epoch=0,event=4,a=0,b=0)]}.get(path,{"ok":True})
+  result={"/ui/bootstrap":{"token":"test","name":"test","setup":False},"/ui/settings":cfg,"/ui/state":data,"/ui/log":[dict(seq=2,uptime=12,epoch=0,event=5,a=0,b=0),dict(seq=1,uptime=10,epoch=0,event=4,a=0,b=0)]}.get(path,{"ok":True})
   return r.fulfill(json=result)
  page.route("http://wc.local/**",route)
  page.goto("http://wc.local/")
@@ -38,6 +39,10 @@ with sync_playwright() as p:
  for tab in ["overview","wifi","mqtt","motor","sensor","log","system"]:
   page.locator(f"nav [data-tab={tab}]").click()
   assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),tab
+ page.locator("nav [data-tab=log]").click()
+ page.wait_for_selector(".log-row[data-seq=2]")
+ assert page.locator(".log-row").first.get_attribute("data-seq") == "1"
+ assert page.locator(".log-row").last.get_attribute("data-seq") == "2"
  page.locator("nav [data-tab=motor]").click()
  page.locator("#save").click();page.get_by_text("Saved; restarting.",exact=True).wait_for()
  assert posted and posted[-1]["resume"] is False

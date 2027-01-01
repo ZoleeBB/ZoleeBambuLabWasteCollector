@@ -17,7 +17,8 @@
 #include "ui.hpp"
 
 using namespace wc;
-constexpr char VERSION[]="0.1.0";
+#include "build_version.hpp"
+constexpr char VERSION[]=WC_VERSION;
 constexpr uint8_t IR_RX=1,IR_TX=2,ENC_A=4,ENC_B=5,BTN=6,RED=43,GREEN=44,BLUE=9,IN1=7,IN2=8;
 constexpr uint8_t CH1=0,CH2=1,CHR=2,CHG=3,CHB=4;
 Config conf;

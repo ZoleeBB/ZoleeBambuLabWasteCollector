@@ -12,6 +12,8 @@ A rajzok az azonos nevű hálózatokat összekötöttnek tekintik. J1 = DC aljza
 
 ## 2. Bekötéslista
 
+**Összeszereléshez elsőként ajánlott:** [Bekötési útmutató kezdőknek, alkatrészjelölésekkel és kipipálható csatlakozásokkal](bekotes-kezdoknek.md). Az alábbi tömör műszaki táblázat ugyanazt az E0.2 kapcsolást tartalmazza.
+
 | Honnan | Hová | Vezeték / részlet |
 |---|---|---|
 | J1 középső + | F1 bemenet | Piros, 0,5 mm² Cu; polaritás műszerrel. |
@@ -62,7 +64,7 @@ A biztosított, polaritásvédett V12_F közvetlenül táplálja a buckot és a 
 
 Az IR LED (940 nm) 220 Ω-ról kiindulva hozzávetőleg 9–10 mA áramú (Vf méréstől függ). A fototranzisztor 940 nm-es, szűrt, a 1,6 mm-es apertúrák árnyékolják a szórt fényt. A teljes keskeny sugár vonala a P0.3 fogadó rámpa alsó síkjához közel fut. Az optika nem lézer és nem minősített biztonsági fényfüggöny.
 - Sötétben RX_C körülbelül 2,24 V (47 kΩ / 100 kΩ osztó), fény hatására csökken. 1 kΩ soros és 100 nF ADC-szűrés; a sötét oldali RC névlegesen kb. 3,3 ms, ezért a LED állapotváltása után legalább 20 ms várás a kezdeti mérésnél. A 10 kΩ alternatív felhúzó csak akkor, ha a környezeti fény telítést okoz; ekkor az új sötét feszültséget/ADC tartományt ellenőrizd (kb. 3,0 V). A 3V3 és ADC legyen mért; kalibrálj a tényleges tartományban.
-- Adó KI/BE párminták, több különböző fázisú minta, medián/szűrés és hiszterézis. A LED-panelek villogása/pulzusa ellen az ambient/differencia értékeket mérni kell kikapcsolt és bekapcsolt műhelyvilágításban, különböző színű, vékony 5–7 mm-es filament-szőnyeggel. Ha elég nagy elkülönülés nincs, a rámpa/optikai geometria módosítandó; nem emeljük a LED áramát közvetlen GPIO-ról. Bontott adó vagy vevő, fényt átengedő hulladék, csillanás vagy telítés hibát okozhat; az ilyen jelre a firmware nem jelezhet automatikusan szabad utat.
+- A firmware adó KI/BE pármintákat vesz 20–20 ms-onként, állapotonként 5 ADC-minta átlagával, differenciaküszöbbel, hiszterézissel és állítható stabil jelszakasszal. A LED-panelek villogása/pulzusa ellen az ambient/differencia értékeket mérni kell kikapcsolt és bekapcsolt műhelyvilágításban, különböző színű, vékony 5–7 mm-es filament-szőnyeggel. Ha elég nagy elkülönülés nincs, a rámpa/optikai geometria módosítandó; nem emeljük a LED áramát közvetlen GPIO-ról. Bontott adó vagy vevő, fényt átengedő hulladék, csillanás vagy telítés téves érzékelést okozhat. Az adó/vevő megszakadását a firmware nem tudja minden esetben a valódi sugármegszakítástól megkülönböztetni. Fizikai bemérés szükséges.
 
 ## 6. Felügyelt bemérés sorrendje
 

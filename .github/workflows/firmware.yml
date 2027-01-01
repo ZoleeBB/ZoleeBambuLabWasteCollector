@@ -1,25 +1,48 @@
-name: ESP32-S3 firmware
+name: Zolee | Firmware ellenőrzés és automatikus kiadás
 on:
   pull_request:
-    paths: ['firmware/**', '.github/workflows/firmware.yml']
+    branches: [main]
   push:
-    branches: [main, 'feature/firmware-0.1.0']
-    paths: ['firmware/**', '.github/workflows/firmware.yml']
+    branches: [main]
   workflow_dispatch:
 concurrency:
-  group: firmware-${{ github.ref }}
-  cancel-in-progress: true
+  group: zolee-wastecollector-${{ github.event_name == 'push' && 'release-main' || github.ref }}
+  cancel-in-progress: false
+  queue: max
 permissions:
   contents: read
+  pull-requests: read
 jobs:
-  build:
+  web-ui:
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - run: pip install playwright==1.51.0
+      - run: playwright install --with-deps chromium
+      - run: python firmware/test/test_ui.py
+  build:
+    needs: web-ui
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      tag: ${{ steps.plan.outputs.tag }}
+      publish: ${{ steps.plan.outputs.publish }}
+      pr: ${{ steps.plan.outputs.pr }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python tests/check_electronics.py
       - run: python firmware/test/test_partitions.py
+      - run: python firmware/test/test_release.py
       - name: Native controller tests
         run: g++ -std=c++17 -Wall -Wextra -Werror -pedantic -I firmware/include firmware/test/test_logic.cpp -o /tmp/wc_logic && /tmp/wc_logic
       - name: Check embedded JavaScript
@@ -30,31 +53,48 @@ jobs:
           Path("/tmp/wc-ui.js").write_text(s.split("<script>",1)[1].split("</script>",1)[0])
           PY
           node --check /tmp/wc-ui.js
+      - name: Select exact version (only verified main PR merge publishes)
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/release/plan.py
       - run: pip install platformio==6.1.18
       - run: pio run -d firmware
-      - name: Factory USB image and firmware checksums
+      - name: Factory USB image
         run: |
           cd firmware/.pio/build/xiao_esp32s3
           cp "$HOME/.platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin" .
           python "$HOME/.platformio/packages/tool-esptoolpy/esptool.py" --chip esp32s3 merge_bin -o factory.bin 0x0 bootloader.bin 0x8000 partitions.bin 0xe000 boot_app0.bin 0x10000 firmware.bin
-          sha256sum firmware.bin factory.bin bootloader.bin boot_app0.bin partitions.bin > SHA256SUMS.txt
+      - name: Package exact firmware, USB installation and SHA256
+        env:
+          RELEASE_TAG: ${{ steps.plan.outputs.tag }}
+        run: python tools/release/package.py
       - uses: actions/upload-artifact@v4
         with:
-          name: zolee-wastecollector-esp32s3
-          path: |
-            firmware/.pio/build/xiao_esp32s3/firmware.bin
-            firmware/.pio/build/xiao_esp32s3/factory.bin
-            firmware/.pio/build/xiao_esp32s3/boot_app0.bin
-            firmware/.pio/build/xiao_esp32s3/bootloader.bin
-            firmware/.pio/build/xiao_esp32s3/partitions.bin
-            firmware/.pio/build/xiao_esp32s3/SHA256SUMS.txt
-  web-ui:
+          name: zolee-wastecollector-esp32s3-${{ github.sha }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: false
+  publish:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.build.outputs.publish == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: read
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - run: pip install playwright==1.51.0
-      - run: playwright install --with-deps chromium
-      - run: python firmware/test/test_ui.py
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: zolee-wastecollector-esp32s3-${{ github.sha }}
+          path: dist
+      - name: Verify and publish release assets without overwriting
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.build.outputs.tag }}
+          PR_NUMBER: ${{ needs.build.outputs.pr }}
+        run: bash tools/release/publish.sh

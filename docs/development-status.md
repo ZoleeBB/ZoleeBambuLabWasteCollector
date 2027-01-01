@@ -1,5 +1,5 @@
 # Fejlesztési státusz – P0.3
-2026-12-31
+2027-01-01
 
 - [x] Meglévő kosár méretkiértékelése, eredeti csúszda újranyomtatása nélkül.
 - [x] Parametrikus mechanikai CAD, két részes héj, láncos futószalag, hajtás, elülső lehúzó, oldalvezetés, szervizburkolatok.
@@ -11,10 +11,12 @@
 - [x] Alkatrészlista és próba/összeszerelési útmutató.
 - [ ] Fizikai próba: csúszda illesztőnyelv és rámpa, csap/dugó/3 lánctag, csapágy, motortartó.
 - [ ] Próbák alapján CAD revízió; csak utána a teljes méretű nyomtatás és összeszerelés.
+- [x] [Részletes kezdő bekötési útmutató](bekotes-kezdoknek.md), a változatlan E0.2 kapcsoláshoz.
 - [x] E0.2 egyszerűsített, relé és mikrokapcsolók nélküli elektronikai BOM-ellenőrzés, bekötéslista, három rajz és ESP32 lábkiosztás.
 - [ ] Motor- és optikai mérés, áramkorlát, tápvédelem, rögzítés, fix védőburkolatok fizikai hozzáférés-ellenőrzése (nincs fedélretesz).
 - [x] Firmware 0.1.0 forrás: önálló/közvetlen/bridge MQTT, kétnyelvű web UI, optika, enkóder, NVS és opcionális pause/resume; 16 host állapotgép-teszt.
 - [x] ESP32-S3 fordítás és böngészős UI teszt GitHub Actions-ben; a végső firmware-hez az Actions build artifactját kell használni.
+- [x] Automatikus kiadási workflow és dokumentáció ([kiadások](releases.md)); PR-merge után indulhat a publikálás, valós release még nincs.
 - [ ] Fizikai firmware üzembehelyezés, valós MQTT pause/resume és végleges BOM.
 - [ ] Üres és terhelt, felügyelt hosszú futásteszt, elakadási tesztek.
 
