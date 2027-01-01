@@ -19,6 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - run: python firmware/test/test_partitions.py
       - name: Native controller tests
         run: g++ -std=c++17 -Wall -Wextra -Werror -pedantic -I firmware/include firmware/test/test_logic.cpp -o /tmp/wc_logic && /tmp/wc_logic
       - name: Check embedded JavaScript
@@ -31,13 +32,19 @@ jobs:
           node --check /tmp/wc-ui.js
       - run: pip install platformio==6.1.18
       - run: pio run -d firmware
-      - name: Firmware checksums
-        run: cd firmware/.pio/build/xiao_esp32s3 && sha256sum firmware.bin bootloader.bin partitions.bin > SHA256SUMS.txt
+      - name: Factory USB image and firmware checksums
+        run: |
+          cd firmware/.pio/build/xiao_esp32s3
+          cp "$HOME/.platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin" .
+          python "$HOME/.platformio/packages/tool-esptoolpy/esptool.py" --chip esp32s3 merge_bin -o factory.bin 0x0 bootloader.bin 0x8000 partitions.bin 0xe000 boot_app0.bin 0x10000 firmware.bin
+          sha256sum firmware.bin factory.bin bootloader.bin boot_app0.bin partitions.bin > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
           name: zolee-wastecollector-esp32s3
           path: |
             firmware/.pio/build/xiao_esp32s3/firmware.bin
+            firmware/.pio/build/xiao_esp32s3/factory.bin
+            firmware/.pio/build/xiao_esp32s3/boot_app0.bin
             firmware/.pio/build/xiao_esp32s3/bootloader.bin
             firmware/.pio/build/xiao_esp32s3/partitions.bin
             firmware/.pio/build/xiao_esp32s3/SHA256SUMS.txt
