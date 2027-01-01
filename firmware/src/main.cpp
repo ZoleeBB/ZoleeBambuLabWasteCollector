@@ -426,7 +426,7 @@ void setup(){
  Serial.begin(115200);pinMode(IR_RX,INPUT);analogReadResolution(12);analogSetPinAttenuation(IR_RX,ADC_11db);pinMode(IR_TX,OUTPUT);digitalWrite(IR_TX,LOW);
  pinMode(ENC_A,INPUT_PULLUP);pinMode(ENC_B,INPUT_PULLUP);attachInterrupt(digitalPinToInterrupt(ENC_A),encoder,CHANGE);attachInterrupt(digitalPinToInterrupt(ENC_B),encoder,CHANGE);
  pinMode(BTN,INPUT_PULLUP);ledcSetup(CHR,1000,8);ledcSetup(CHG,1000,8);ledcSetup(CHB,1000,8);ledcAttachPin(RED,CHR);ledcAttachPin(GREEN,CHG);ledcAttachPin(BLUE,CHB);color(0,0,255);
- bool storage=configStore.begin("wccfg",false)&&store.begin("wcstate",false)&&logs.begin("wclog",false);
+ bool storage=configStore.begin("wccfg",false,"wcnvs")&&store.begin("wcstate",false,"wcnvs")&&logs.begin("wclog",false,"wcnvs");
  if(!storage)persistOK=false;
  if(configStore.getBytesLength("config")==sizeof(conf)){configStore.getBytes("config",&conf,sizeof(conf));if(conf.magic!=Config{}.magic){conf=Config{};persistOK=false;}}
  else if(configStore.isKey("config"))persistOK=false;
