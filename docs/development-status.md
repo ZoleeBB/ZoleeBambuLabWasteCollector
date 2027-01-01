@@ -13,7 +13,8 @@
 - [ ] Próbák alapján CAD revízió; csak utána a teljes méretű nyomtatás és összeszerelés.
 - [x] E0.2 egyszerűsített, relé és mikrokapcsolók nélküli elektronikai BOM-ellenőrzés, bekötéslista, három rajz és ESP32 lábkiosztás.
 - [ ] Motor- és optikai mérés, áramkorlát, tápvédelem, rögzítés, fix védőburkolatok fizikai hozzáférés-ellenőrzése (nincs fedélretesz).
-- [ ] Firmware (MQTT + HTTP, Loxone-közvetlen kapcsolat nélkül), teszt és végleges BOM.
+- [x] Firmware 0.1.0 forrás: önálló/közvetlen/bridge MQTT, kétnyelvű web UI, optika, enkóder, NVS és opcionális pause/resume; 14 host állapotgép-teszt.
+- [ ] ESP32-S3 fordítás, fizikai firmware üzembehelyezés, valós MQTT pause/resume és végleges BOM.
 - [ ] Üres és terhelt, felügyelt hosszú futásteszt, elakadási tesztek.
 
 A P0.3 tartály 120 mm magas, a meglévő 1,5 mm-es szilikonhoz új lejtős híd és szorító készült; az összes 3MF és érintett STL újragenerálva. A fogadórész és a hajtás mérete változatlan. A P0 digitális prototípus. Nem minősített, a valós működés és a 8–10 órás megbízhatóság még nem igazolt. Az első lépés a próbatálca, nem a teljes nyomtatás. A következő fejlesztési pontot ez a dokumentum rögzíti.
