@@ -27,14 +27,14 @@ std::atomic<uint32_t> stopBarrier{0};
 std::atomic<int> faultNow{0};
 QueueHandle_t inputQ, outQ;
 SemaphoreHandle_t viewLock, logLock;
-struct Msg { enum Type:uint8_t{Link,Report,Command,PauseConfirmed,Note} type; uint32_t at; Print print; int16_t tray; char job[80]; Cmd cmd; Event event; int32_t a,b;};
+struct Msg { enum Type:uint8_t{Link,Report,Command,PauseConfirmed,Note} type; uint32_t at; wc::Print print; int16_t tray; char job[80]; Cmd cmd; Event event; int32_t a,b;};
 struct Request{bool resume;uint32_t at;char job[80];};
 struct LogRow{uint32_t seq,uptime,epoch;uint8_t code;int32_t a,b;};
 LogRow ring[50]{};uint32_t eventSeq=0;
 struct View {
  Saved saved; bool running,blocked,valid,observed,online,fresh,pending,inhibited;
  int16_t off,on,delta;uint32_t edges,rpmX10;uint8_t attempts;
- Print printer;Cause cause; uint32_t uptime;
+ wc::Print printer;Cause cause; uint32_t uptime;
 };
 View view{};
 volatile uint32_t encEdges=0;
@@ -86,8 +86,8 @@ void renderLed(uint32_t n){
  if(logic.pink){color(255,0,100);return;}
  if(logic.running){auto p=pulse(n,1400);color(0,p,p);return;}
  if(conf.settings.mode!=Mode::Local&&!logic.fresh(n)){auto p=n%2000<400?160:0;color(p,0,p);return;}
- if(logic.printer==Print::Finished&&!elapsed(n,logic.activityAt,uint32_t(conf.settings.finishMin)*60000)){color(0,pulse(n,2500),0);return;}
- if(logic.printer==Print::Running||logic.printer==Print::Paused||(conf.settings.mode==Mode::Local&&!elapsed(n,logic.activityAt,300000))){color(0,255,0);return;}
+ if(logic.printer==wc::Print::Finished&&!elapsed(n,logic.activityAt,uint32_t(conf.settings.finishMin)*60000)){color(0,pulse(n,2500),0);return;}
+ if(logic.printer==wc::Print::Running||logic.printer==wc::Print::Paused||(conf.settings.mode==Mode::Local&&!elapsed(n,logic.activityAt,300000))){color(0,255,0);return;}
  color(n%5000<100?255:0,n%5000<100?80:0,0);
 }
 void control(void*){
@@ -130,7 +130,7 @@ void control(void*){
     case Msg::Link:logic.link(n,m.a);break;
     case Msg::Report:if(!elapsed(n,m.at,3000))logic.report(n,m.print,m.tray,m.job);break;
     case Msg::Command:if((!elapsed(n,m.at,1500)||m.cmd==Cmd::Stop)&&(m.cmd!=Cmd::Start||!stopBarrier||int32_t(m.at-stopBarrier.load())>0))logic.command(m.cmd,n,edges);break;
-    case Msg::PauseConfirmed:if(!elapsed(n,m.at,3000)&&logic.fresh(n)&&logic.printer==Print::Paused)logic.confirmPause(m.job);break;
+    case Msg::PauseConfirmed:if(!elapsed(n,m.at,3000)&&logic.fresh(n)&&logic.printer==wc::Print::Paused)logic.confirmPause(m.job);break;
     case Msg::Note:io.log(m.event,m.a,m.b);break;
    }
   }
@@ -155,11 +155,11 @@ Config candidate;
 String setupResult;
 struct Pending {bool active=false,resume=false,ack=false;uint32_t at=0;String seq,job;};
 Pending transaction;
-String currentJob; Print currentPrint=Print::Unknown;uint32_t currentReport=0;
+String currentJob; wc::Print currentPrint=wc::Print::Unknown;uint32_t currentReport=0;
 bool currentFresh=false;
 uint32_t serialCommand=0;
-const char* printName(Print p){switch(p){case Print::Idle:return "IDLE";case Print::Running:return "RUNNING";case Print::Paused:return "PAUSE";case Print::Finished:return "FINISH";case Print::Failed:return "FAILED";default:return "UNKNOWN";}}
-Print decodePrint(const char* x){if(!x)return Print::Unknown;if(!strcmp(x,"RUNNING")||!strcmp(x,"PREPARE")||!strcmp(x,"SLICING"))return Print::Running;if(!strcmp(x,"PAUSE"))return Print::Paused;if(!strcmp(x,"FINISH"))return Print::Finished;if(!strcmp(x,"FAILED"))return Print::Failed;if(!strcmp(x,"IDLE"))return Print::Idle;return Print::Unknown;}
+const char* printName(wc::Print p){switch(p){case wc::Print::Idle:return "IDLE";case wc::Print::Running:return "RUNNING";case wc::Print::Paused:return "PAUSE";case wc::Print::Finished:return "FINISH";case wc::Print::Failed:return "FAILED";default:return "UNKNOWN";}}
+wc::Print decodePrint(const char* x){if(!x)return wc::Print::Unknown;if(!strcmp(x,"RUNNING")||!strcmp(x,"PREPARE")||!strcmp(x,"SLICING"))return wc::Print::Running;if(!strcmp(x,"PAUSE"))return wc::Print::Paused;if(!strcmp(x,"FINISH"))return wc::Print::Finished;if(!strcmp(x,"FAILED"))return wc::Print::Failed;if(!strcmp(x,"IDLE"))return wc::Print::Idle;return wc::Print::Unknown;}
 const char* faultName(Fault f){switch(f){case Fault::Stall:return "STALL";case Fault::Congestion:return "CONGESTION";case Fault::Sensor:return "SENSOR";case Fault::Interrupted:return "INTERRUPTED";case Fault::Storage:return "STORAGE";default:return "NONE";}}
 const char* modeName(Mode m){return m==Mode::Direct?"direct":m==Mode::Bridge?"bridge":"local";}
 cJSON* field(cJSON* x,const char* key){return x?cJSON_GetObjectItemCaseSensitive(x,key):nullptr;}
@@ -171,14 +171,15 @@ void transactionCheck(){
  if(!transaction.active)return;
  if(elapsed(millis(),transaction.at,12000)){note(transaction.resume?Event::ResumeFailed:Event::PauseFailed);transaction.active=false;return;}
  if(!transaction.ack||!currentFresh||elapsed(millis(),currentReport,3000)||currentJob!=transaction.job)return;
- if(currentPrint==(transaction.resume?Print::Running:Print::Paused)){
+ if(currentPrint==(transaction.resume?wc::Print::Running:wc::Print::Paused)){
   if(!transaction.resume){
-   Msg m{};m.type=Msg::PauseConfirmed;m.at=millis();strlcpy(m.job,transaction.job.c_str(),sizeof(m.job));sendInput(m);
+   Msg m{};m.type=Msg::PauseConfirmed;m.at=millis();strlcpy(m.job,transaction.job.c_str(),sizeof(m.job));if(!sendInput(m)){note(Event::PauseFailed,-2);transaction.active=false;return;}
   }
   note(transaction.resume?Event::ResumeConfirmed:Event::PauseConfirmed);transaction.active=false;
  }
 }
 void parseReport(const String& body){
+ if(currentFresh&&elapsed(millis(),currentReport,uint32_t(conf.settings.freshnessSec)*1000)){currentFresh=false;currentJob="";currentPrint=wc::Print::Unknown;}
  cJSON* root=cJSON_Parse(body.c_str());if(!root)return;
  auto p=field(root,"print");
  if(p){
@@ -187,11 +188,11 @@ void parseReport(const String& body){
    if(result&&!strcasecmp(result,"success"))transaction.ack=true;
    else if(result){note(transaction.resume?Event::ResumeFailed:Event::PauseFailed);transaction.active=false;}
   }
-  Print state=decodePrint(js(p,"gcode_state"));int tray=trayValue(field(p,"ams"));
+  wc::Print state=decodePrint(js(p,"gcode_state"));int tray=trayValue(field(p,"ams"));
   const char* job=js(p,"subtask_id");if(!job||!*job||!strcmp(job,"0"))job=js(p,"task_id");
   if(job&&*job&&strcmp(job,"0")&&strlen(job)<80){currentJob=job;}
-  if(state!=Print::Unknown){currentPrint=state;currentFresh=true;}
-  if(state!=Print::Unknown||tray>=0||job||(command&&!strcmp(command,"push_status"))){
+  if(state!=wc::Print::Unknown){currentPrint=state;currentFresh=true;}
+  if(state!=wc::Print::Unknown||tray>=0||job||(command&&!strcmp(command,"push_status"))){
    if(currentFresh){currentReport=millis();Msg m{};m.type=Msg::Report;m.at=currentReport;m.print=state;m.tray=tray;strlcpy(m.job,currentJob.c_str(),sizeof(m.job));sendInput(m);}
   }
  }
@@ -240,14 +241,14 @@ bool connectMqtt(MqttClient* c,Broker& b,bool printer,bool tele){
  if(tele){c->beginWill(base+"/availability",true,0);c->print("offline");c->endWill();}
  c->onMessage(printer?cb1:cb2);
  if(!c->connect(b.host,b.port))return false;
- if(printer){currentFresh=false;currentJob="";currentPrint=Print::Unknown;c->subscribe(reportTopic,0);}
+ if(printer){currentFresh=false;currentJob="";currentPrint=wc::Print::Unknown;c->subscribe(reportTopic,0);}
  if(tele){c->subscribe(base+"/command",0);c->subscribe(base+"/command/+",0);publish(c,base+"/availability","online",true);}
  if(printer)publish(c,requestTopic,"{\"pushing\":{\"sequence_id\":\"0\",\"command\":\"pushall\",\"version\":1,\"push_target\":1}}");
  return true;
 }
 void handleRequest(){
  Request r{};while(xQueueReceive(outQ,&r,0)==pdTRUE){
-  bool valid=conf.settings.pause&&(!r.resume||conf.settings.resume)&&!elapsed(millis(),r.at,1500)&&printerMQ&&printerMQ->connected()&&currentFresh&&!elapsed(millis(),currentReport,3000)&&currentPrint==(r.resume?Print::Paused:Print::Running)&&!transaction.active;
+  bool valid=conf.settings.pause&&(!r.resume||conf.settings.resume)&&!elapsed(millis(),r.at,1500)&&printerMQ&&printerMQ->connected()&&currentFresh&&!elapsed(millis(),currentReport,3000)&&currentPrint==(r.resume?wc::Print::Paused:wc::Print::Running)&&!transaction.active;
   if(r.resume)valid=valid&&r.job[0]&&currentJob==r.job&&faultNow==int(Fault::None)&&!inhibit;else valid=valid&&faultNow!=int(Fault::None);
   if(!valid){note(r.resume?Event::ResumeFailed:Event::PauseFailed);continue;}
   transaction={};transaction.resume=r.resume;transaction.job=r.job;transaction.seq=String(++serialCommand);transaction.at=millis();
@@ -414,7 +415,7 @@ void networkTick(){
   if(!teleMQ->connected()&&elapsed(n,reconnect2,5000)){reconnect2=n;connectMqtt(teleMQ,conf.telemetry,false,true);}
   if(teleMQ->connected())teleMQ->poll();
  }
- if(currentFresh&&elapsed(n,currentReport,uint32_t(conf.settings.freshnessSec)*1000)){currentFresh=false;currentJob="";currentPrint=Print::Unknown;}
+ if(currentFresh&&elapsed(n,currentReport,uint32_t(conf.settings.freshnessSec)*1000)){currentFresh=false;currentJob="";currentPrint=wc::Print::Unknown;}
  handleRequest();transactionCheck();
  if(elapsed(n,lastPublish,2000)){lastPublish=n;publishState();}
 }
