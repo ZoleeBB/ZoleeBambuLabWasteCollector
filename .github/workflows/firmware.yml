@@ -6,11 +6,14 @@ on:
     branches: [main, 'feature/firmware-0.1.0']
     paths: ['firmware/**', '.github/workflows/firmware.yml']
   workflow_dispatch:
+concurrency:
+  group: firmware-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -39,7 +42,7 @@ jobs:
             firmware/.pio/build/xiao_esp32s3/partitions.bin
             firmware/.pio/build/xiao_esp32s3/SHA256SUMS.txt
   web-ui:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
