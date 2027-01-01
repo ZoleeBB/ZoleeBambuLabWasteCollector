@@ -1,0 +1,50 @@
+name: ESP32-S3 firmware
+on:
+  pull_request:
+    paths: ['firmware/**', '.github/workflows/firmware.yml']
+  push:
+    branches: [main, 'feature/firmware-0.1.0']
+    paths: ['firmware/**', '.github/workflows/firmware.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Native controller tests
+        run: g++ -std=c++17 -Wall -Wextra -Werror -pedantic -I firmware/include firmware/test/test_logic.cpp -o /tmp/wc_logic && /tmp/wc_logic
+      - name: Check embedded JavaScript
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          s=Path("firmware/include/ui.hpp").read_text()
+          Path("/tmp/wc-ui.js").write_text(s.split("<script>",1)[1].split("</script>",1)[0])
+          PY
+          node --check /tmp/wc-ui.js
+      - run: pip install platformio==6.1.18
+      - run: pio run -d firmware
+      - name: Firmware checksums
+        run: cd firmware/.pio/build/xiao_esp32s3 && sha256sum firmware.bin bootloader.bin partitions.bin > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zolee-wastecollector-esp32s3
+          path: |
+            firmware/.pio/build/xiao_esp32s3/firmware.bin
+            firmware/.pio/build/xiao_esp32s3/bootloader.bin
+            firmware/.pio/build/xiao_esp32s3/partitions.bin
+            firmware/.pio/build/xiao_esp32s3/SHA256SUMS.txt
+  web-ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install playwright==1.51.0
+      - run: playwright install --with-deps chromium
+      - run: python firmware/test/test_ui.py
