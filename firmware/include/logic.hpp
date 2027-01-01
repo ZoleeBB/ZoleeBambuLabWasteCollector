@@ -34,7 +34,7 @@ struct Hooks {
 struct Logic {
  Settings cfg; Saved saved; Hooks& h;
  bool running=false, blocked=false, valid=false, observed=false, online=false, pending=false, inhibited=false, suppressed=false;
- bool haveRaw=false, raw=false, freshSession=false, recoveryPending=false;
+ bool haveRaw=false, raw=false, freshSession=false, recoveryPending=false, trayBaseline=false;
  uint8_t attempts=0; Cause cause=Cause::None; Print printer=Print::Unknown;
  uint32_t bootAt=0, runAt=0, lastWindow=0, lastEdges=0, rawAt=0, blockAt=0, retryAt=0, pendingAt=0, lastReport=0, finishAt=0, activityAt=0, pinkAt=0;
  bool pink=false;
@@ -119,7 +119,7 @@ struct Logic {
  }
  void link(uint32_t n,bool connected){
   if(online==connected)return;
-  online=connected;freshSession=false;printer=Print::Unknown;
+  online=connected;freshSession=false;trayBaseline=false;printer=Print::Unknown;
   h.log(Event::Link,connected);
   if(!connected){stop(n,false);cancelPending();}
  }
@@ -129,7 +129,7 @@ struct Logic {
   bool changedJob=job&&job[0]&&strcmp(job,saved.job)!=0;
   if(changedJob){
    strncpy(saved.job,job,sizeof(saved.job)-1);saved.job[sizeof(saved.job)-1]=0;
-   saved.pauseOwned=false;saved.pausedJob[0]=0;saved.tray=-1;cancelPending();persist();
+   saved.pauseOwned=false;saved.pausedJob[0]=0;saved.tray=-1;trayBaseline=false;cancelPending();persist();
   }
   if(p!=Print::Unknown){
    Print old=printer;printer=p;
@@ -145,8 +145,8 @@ struct Logic {
    persist();
   }
   if(tray>=0&&tray!=255&&tray<=254){
-   int old=saved.tray;saved.tray=tray;
-   if(!first&&!changedJob&&old>=0&&old!=tray&&printer==Print::Running){
+   int old=saved.tray;saved.tray=tray;bool baseline=trayBaseline;trayBaseline=true;
+   if(baseline&&!first&&!changedJob&&old>=0&&old!=tray&&printer==Print::Running){
     saved.changes++;h.log(Event::Filament,old,tray);
     if(!running&&!pending){pending=true;saved.pending=true;pendingAt=n+uint32_t(cfg.delaySec)*1000;}
    }
@@ -160,7 +160,7 @@ struct Logic {
  void tick(uint32_t n,uint32_t edges){
   if(pink&&elapsed(n,pinkAt,180))pink=false;
   if(recoveryPending&&elapsed(n,bootAt,120000))cancelPending();
-  if(online&&freshSession&&!fresh(n)){freshSession=false;printer=Print::Unknown;stop(n,false);cancelPending();h.log(Event::Link,0);}
+  if(online&&freshSession&&!fresh(n)){freshSession=false;trayBaseline=false;printer=Print::Unknown;stop(n,false);cancelPending();h.log(Event::Link,0);}
   if(running){
    if(inhibited||saved.fault!=Fault::None||!valid){stop(n,false);return;}
    if(elapsed(n,lastWindow,cfg.stallMs)){if(uint32_t(edges-lastEdges)<cfg.minEdges){fail(n,Fault::Stall);return;}lastWindow=n;lastEdges=edges;}
