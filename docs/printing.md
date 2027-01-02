@@ -4,6 +4,8 @@ P1S, 0,4 mm fúvóka, Textured PEI Plate, egyetlen Generic PETG filament. A fáj
 
 **Ajánlott teljes projekt: [P0_3_Teljes_gyujto_P1S_PETG.3mf](../models/bambu/P0_3_Teljes_gyujto_P1S_PETG.3mf).** Egyetlen 3MF-ben 18 tálca, 30 különböző alkatrésztípus, összesen 163 nyomtatandó példány (162 szükséges + 1 opcionális terelő). A próbaprojekt többletdarabjait nem duplikálja.
 
+**Alternatív, három filamentes változat:** [P0_3_Teljes_gyujto_P1S_PETG_atlatszo_fedok.3mf](../models/bambu/variants/P0_3_Teljes_gyujto_P1S_PETG_atlatszo_fedok.3mf). A felhasználó színkiosztását megőrző teljes, 18 tálcás projekt (163 példány); az áttetsző 3-as PETG-hez lassabb, csökkentett hűtésű profil, 35% egyirányú kitöltés, 6-6 tömör réteg és az első tető illesztőfüleihez támasz. A 3-as filament a két tetőn és 4 illesztőkulcson szerepel. A geometria és a tálcaelhelyezés változatlan. Az eredeti egyszínű projektet nem váltja fel, és nem része a generált öt projekt alap-auditjának; a ZIP/3MF szerkezetet és példányszámot ellenőriztük, a tényleges szeletelést és áttetszőséget a P1S-en kell próbálni. A 3-as PETG anyagprofilját és AMS-hozzárendelését ellenőrizd, nyomtatás előtt szárítsd az anyagot.
+
 | Tálca az egyesített projektben | Tartalom | Réteg |
 |---|---|---:|
 | 1 | Csúszdafogadó és motortartó (először ezt próbáld) | 0,16 mm |

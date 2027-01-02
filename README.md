@@ -17,6 +17,7 @@ A Bambu Lab P1S színes nyomtatásakor keletkező filamenthulladékot automatiku
 |---|---|
 | P1S próbatálca – ezt nyomtasd először | [P0_00_Proba_P1S_PETG.3mf](models/bambu/P0_00_Proba_P1S_PETG.3mf) |
 | **Teljes P1S készlet egyetlen 3MF-ben – 18 tálca** | [P0_3_Teljes_gyujto_P1S_PETG.3mf](models/bambu/P0_3_Teljes_gyujto_P1S_PETG.3mf) |
+| **Színezett változat – áttetsző PETG fedőkhöz optimalizálva** | [P0_3_Teljes_gyujto_P1S_PETG_atlatszo_fedok.3mf](models/bambu/variants/P0_3_Teljes_gyujto_P1S_PETG_atlatszo_fedok.3mf) |
 | Külön részprojektek (opcionális) | [models/bambu/](models/bambu/) |
 | Nyomtatási paraméterek és sorrend | [printing.md](docs/printing.md) |
 | Régi csúszda ütközésellenőrzése | [chute-fit.md](docs/chute-fit.md) |
