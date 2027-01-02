@@ -25,6 +25,8 @@ A motor és rúd egy rendelésben beszerezhető, mindkettő raktáron volt az el
 
 ## 4. HESTORE – elektronika (E0.2, kapcsolási tervhez ellenőrizve)
 
+A pontos alkatrészjelöléseket és az összes vezetéket az [egyszerűsített, lépésenként követhető bekötési útmutató](bekotes-kezdoknek.md) sorolja fel.
+
 | Darab | Alkatrész | Közvetlen link / megjegyzés |
 |---:|---|---|
 | 1 | Seeed XIAO ESP32-S3 | [10051042](https://www.hestore.hu/prod_10051042.html), már van otthon. |
@@ -46,8 +48,8 @@ A motor és rúd egy rendelésben beszerezhető, mindkettő raktáron volt az el
 | 1 + 1 tartalék | P6SMBJ15A egyirányú TVS (TVS1), 15 V stand-off | [10046889](https://www.hestore.hu/prod_10046889.html), SMB SMD; rövid, erős rézpadra forrasztva, szükség esetén SMB hordozó. Nem folyamatos túlfeszültségvédelem. |
 | 10 | 1 kΩ / 0,6 W ellenállás (R1, R6–R9, R15) | [10020517](https://www.hestore.hu/prod_10020517.html), motorág kisütő és jelsoros; 6 felhasznált. |
 | 3 | 100 kΩ / 0,6 W ellenállás (R14) | [10020564](https://www.hestore.hu/prod_10020564.html), ADC osztó. |
-| 1 | 32 V késes autóbiztosíték tartó, NYÁK | [10023840](https://www.hestore.hu/prod_10023840.html), megfelelő próba-/táppanelre mechanikailag rögzítve. |
-| 2+2 | 2 A és 3 A 32 V normál késes autó biztosíték | [2 A](https://www.hestore.hu/prod_10040279.html), [3 A](https://www.hestore.hu/prod_10040280.html); végleges érték terhelt motoráram, vezeték, adapter, driver és indítóáram alapján. |
+| 1 | 5 × 20 mm zárt lengő biztosítéktartó | Saját készlet. 12 V DC-re alkalmas, legalább 3 A terhelhetőségű, szigetelt tartó; a vezetékbe iktatva, a DC aljzathoz közel, mechanikailag rögzítve. A külső méret és huzalkivezetés bemérendő. |
+| 2 | 5 × 20 mm 2 A biztosíték (F1, első jelölt) | Saját készlet, ha a típus igazoltan DC-re alkalmas, megfelelő megszakítóképességgel. Gyors/lomha karakterisztika, végleges áramérték (legfeljebb 3 A) a terhelt motoráram, vezeték, tápegység és indítóáram alapján. |
 | 2 + 1 tartalék | 470 µF / 35 V low-ESR elektrolit (C1/2) | [10028485](https://www.hestore.hu/prod_10028485.html), Ø10×16 mm, 105 °C; a korábbi 25 V helyett. |
 | 10 | 100 nF / 50 V X7R kerámia, THT | [10023472](https://www.hestore.hu/prod_10023472.html) – zavarszűrés: C3–C8 (6 használatban, 4 tartalék). |
 | 2 m (ha nincs) | 2 × 0,5 mm² tiszta réz sodrott vezeték | [10024849](https://www.hestore.hu/prod_10024849.html), 12 V és motor. |
